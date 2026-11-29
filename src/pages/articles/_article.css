@@ -11,6 +11,10 @@ html.page--article body {
 	background-color: var(--white);
 }
 
+html.page--article .page__main {
+	timeline-scope: --article-body;
+}
+
 .article__featured-image {
 	display: block;
 	max-height: 50dvh;
@@ -28,6 +32,7 @@ html.page--article body {
 		var(--breakout-margin) [breakout-end]
 		1fr [article-end];
 	margin-block: 2rem 4rem;
+	view-timeline-name: --article-body;
 
 	& > section {
 		margin-block-end: 0;

@@ -127,9 +127,18 @@ test.describe("wiring holds on every page a reader navigates to", () => {
 		await openAnArticle({ page, index: 0 });
 		await openAnotherArticle({ page, index: 1 });
 
+		test.skip(
+			!(await page.evaluate(() => CSS.supports("animation-timeline", "view()"))),
+			"this browser has no scroll timelines, so the page shows no reading progress bar",
+		);
+
+		const progress = (): Promise<string> =>
+			page.locator(READING_PROGRESS).evaluate((bar) => getComputedStyle(bar).scale);
+		const before = await progress();
+
 		await page.mouse.wheel(0, 2000);
 
-		await expect.poll(() => page.locator(READING_PROGRESS).evaluate((bar) => bar.style.width)).not.toBe("");
+		await expect.poll(progress).not.toBe(before);
 	});
 
 	test("keeps the related-articles slider moving after two navigations", async ({ page }) => {
