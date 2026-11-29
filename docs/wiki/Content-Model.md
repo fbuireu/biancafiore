@@ -6,19 +6,19 @@ Editorial content is authored in EmDash, a CMS that runs inside the site's own C
 
 ## The vocabulary
 
-| Term | What it is |
-|---|---|
-| **Article** | A single piece of long-form writing: title, body, author, publish date, topical Tags. The core unit of the Blog |
-| **Blog** | The collection of all Articles, and the section that lists them. Never a single piece |
-| **Project** | A typology of work rather than a single deliverable, shown in the portfolio. Counted as "Disciplines" in reader-facing copy |
-| **Testimonial** | A short quote of praise attributed to a Quotee, with their role and photo, used as social proof |
-| **Quotee** | The named person a Testimonial quotes. Never an Author: an Author writes Articles |
-| **Author** | The person credited with an Article, an EmDash byline in the CMS. One Author is one Slug: the name is a display label, so two Authors sharing a name are still two Authors |
-| **City** | A place the Author has lived, with a Period, coordinates, description and image, plotted on the About page |
-| **Tag** | A topic label attached to Articles, identified by a name and a slug |
-| **Author Tag** | An Author surfaced inside the Tag Index as if they were a Tag. One Slug addresses one page, so a collision with a topical Tag yields to the Tag |
-| **Featured Article** | The Article the Blog leads with, chosen for the reader |
-| **Favorite** | The Author's own pick, which sorts to the top. Separate from Featured, and chosen for a different reason |
+| Term                 | What it is                                                                                                                                                                 |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Article**          | A single piece of long-form writing: title, body, author, publish date, topical Tags. The core unit of the Blog                                                            |
+| **Blog**             | The collection of all Articles, and the section that lists them. Never a single piece                                                                                      |
+| **Project**          | A typology of work rather than a single deliverable, shown in the portfolio. Counted as "Disciplines" in reader-facing copy                                                |
+| **Testimonial**      | A short quote of praise attributed to a Quotee, with their role and photo, used as social proof                                                                            |
+| **Quotee**           | The named person a Testimonial quotes. Never an Author: an Author writes Articles                                                                                          |
+| **Author**           | The person credited with an Article, an EmDash byline in the CMS. One Author is one Slug: the name is a display label, so two Authors sharing a name are still two Authors |
+| **City**             | A place the Author has lived, with a Period, coordinates, description and image, plotted on the About page                                                                 |
+| **Tag**              | A topic label attached to Articles, identified by a name and a slug                                                                                                        |
+| **Author Tag**       | An Author surfaced inside the Tag Index as if they were a Tag. One Slug addresses one page, so a collision with a topical Tag yields to the Tag                            |
+| **Featured Article** | The Article the Blog leads with, chosen for the reader                                                                                                                     |
+| **Favorite**         | The Author's own pick, which sorts to the top. Separate from Featured, and chosen for a different reason                                                                   |
 
 Code is named after these terms; [`CODING_STANDARDS.md`](https://github.com/fbuireu/biancafiore/blob/main/CODING_STANDARDS.md) holds a review to it.
 
@@ -54,7 +54,7 @@ Some things are worth knowing about that path.
 
 **An Article is read whole only on its own page.** Every listing, the Blog, a tag page, the related Articles, the feed and the sitemap, reads a summary of each Article: its title, Author, description, dates, Featured Image, Tags and Reading Time. Its body, prepared for rendering, its Table of Contents and its SEO are read for the one Article a page shows, because preparing a body is the costly part and a listing would otherwise pay it for every Article.
 
-**Every image in an Article's body is described or marked decorative.** The split block has an *Image description* field and a *Decorative image (no description)* switch, and EmDash's own image block has its description. The page writes the description as the image's `alt`, and an empty `alt` for a decorative image. The editor's form cannot insist on either, so the site refuses to publish or schedule an Article with an image that has neither and says which block. An image saved before that rule, with neither, is shown with an empty `alt` rather than the Article's title.
+**Every image in an Article's body is described or marked decorative.** The split block has an _Image description_ field and a _Decorative image (no description)_ switch, and EmDash's own image block has its description. The page writes the description as the image's `alt`, and an empty `alt` for a decorative image. The editor's form cannot insist on either, so the site refuses to publish or schedule an Article with an image that has neither and says which block. An image saved before that rule, with neither, is shown with an empty `alt` rather than the Article's title.
 
 **Identity is stated per concept.** Articles, Tags and Authors are keyed on their slug; Cities on their name, because a City's slug is derived from it and the two are one identity; Projects on the id their mapper derives; Testimonials on the Quotee's name, because a Testimonial has no other identifier. That last one has a known cost: two quotes from one person would collapse. It is recorded rather than fixed with an id the CMS does not have.
 
@@ -70,8 +70,8 @@ An Article can carry an `isRepublished` flag and an `originalSource`. They are t
 
 Three things a reader sees come from EmDash but are not entries:
 
-- **The site settings** (*Settings → General* and *Settings → SEO*): the site's name and description, its social links, the separator between a page's title and the site's, the default share image, and the Google and Bing verification tokens.
-- **The menus** `header` and `footer` (*Menus*): the links the header's menu and the footer's legal line show. A label can bracket the words that link, `know more [About] me`, and the words around them stay prose.
+- **The site settings** (_Settings → General_ and _Settings → SEO_): the site's name and description, its social links, the separator between a page's title and the site's, the default share image, and the Google and Bing verification tokens.
+- **The menus** `header` and `footer` (_Menus_): the links the header's menu and the footer's legal line show. A label can bracket the words that link, `know more [About] me`, and the words around them stay prose.
 - **An Article's SEO panel**: a title, a description and a share image that replace the ones the page derives, and a switch that keeps the page out of search engines.
 
 The seed writes today's settings and menus into a new database, and each value falls back to today's when it is empty, so a database seeded before they existed still renders the site as it was. A link an editor typed is only kept when it is a path on this site or an `http`, `https`, `mailto` or `tel` URL, and a social link only when it is a full `https://` URL. Saving any of them purges the cached pages, like a publish does.

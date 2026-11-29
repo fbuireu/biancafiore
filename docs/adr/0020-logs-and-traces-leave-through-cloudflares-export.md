@@ -85,7 +85,7 @@ everywhere, which would delete the compile-time signal with nothing to replace i
   line that vanished took the one record of a failure with it, which is the opposite of what the sink is for.
 - **`console` is the transport, so the `noConsole` exemption is structural rather than a concession.** `biome.json`
   scopes it to `logger.ts` and nothing else, exactly as both siblings do, and it must not widen.
-- **`redacted` and `redact_query_string` are not the same control.** The wrangler setting redacts the *request* URL
+- **`redacted` and `redact_query_string` are not the same control.** The wrangler setting redacts the _request_ URL
   Cloudflare itself records; `redacted` strips the query off a `url` field a **caller** puts in a log context. Both
   stay.
 - **Effect's own `Logger` is now unused here**, and `Effect.logError` / `Effect.logInfo` should not come back: they

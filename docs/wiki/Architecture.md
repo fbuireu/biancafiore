@@ -41,13 +41,13 @@ Some edges are deliberately absent, because neither is an import. **Pages and co
 
 ## Layers
 
-| Layer | Role | Side effect |
-|---|---|---|
-| **domain** | Zod schemas, inferred types, and pure editorial rules: reading time, table of contents, favourite-first sort, city period | None |
-| **application** | The anti-corruption layer, in two halves: `dto/` maps raw CMS entries to domain models, `entities/` loads them as Astro content collections | Content I/O, in the loaders only |
-| **infrastructure** | The Effect clients (the CMS, Turso, email, logging), and the image and header helpers | Network, database, email API |
-| **ui** | Astro components and React islands, grouped by feature area, with styles beside them | Rendering |
-| **pages** | Routes, and the composition root | Whatever a route needs |
+| Layer              | Role                                                                                                                                        | Side effect                      |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| **domain**         | Zod schemas, inferred types, and pure editorial rules: reading time, table of contents, favourite-first sort, city period                   | None                             |
+| **application**    | The anti-corruption layer, in two halves: `dto/` maps raw CMS entries to domain models, `entities/` loads them as Astro content collections | Content I/O, in the loaders only |
+| **infrastructure** | The Effect clients (the CMS, Turso, email, logging), and the image and header helpers                                                       | Network, database, email API     |
+| **ui**             | Astro components and React islands, grouped by feature area, with styles beside them                                                        | Rendering                        |
+| **pages**          | Routes, and the composition root                                                                                                            | Whatever a route needs           |
 
 Each layer has a colocated `AGENTS.md` for whoever edits it, and the maintenance contract keeps those guides honest.
 
@@ -71,14 +71,14 @@ Value objects are decided per concept rather than by default, which is why there
 
 ## Where the detail lives
 
-| Question | Where |
-|---|---|
-| What does this domain word mean? | [`GLOSSARY.md`](https://github.com/fbuireu/biancafiore/blob/main/GLOSSARY.md), and **[Content Model](Content-Model)** |
+| Question                                                     | Where                                                                                                                          |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| What does this domain word mean?                             | [`GLOSSARY.md`](https://github.com/fbuireu/biancafiore/blob/main/GLOSSARY.md), and **[Content Model](Content-Model)**          |
 | Why is the tree layered at all, and what did the (ish) drop? | [ADR 0012](https://github.com/fbuireu/biancafiore/blob/main/docs/adr/0012-pragmatic-ddd-domain-layer-anti-corruption-layer.md) |
-| When does a concept earn a type of its own? | [ADR 0019](https://github.com/fbuireu/biancafiore/blob/main/docs/adr/0019-three-questions-before-modelling.md) |
-| How is code in a layer written? | [`CODING_STANDARDS.md`](https://github.com/fbuireu/biancafiore/blob/main/CODING_STANDARDS.md) |
-| What does someone editing one layer need to know? | the `AGENTS.md` inside that layer's folder |
-| What renders when, and where? | **[Rendering and Routing](Rendering-and-Routing)** |
-| Why Effect for the infrastructure clients? | [ADR 0004](https://github.com/fbuireu/biancafiore/blob/main/docs/adr/0004-effect-for-infrastructure-clients.md) |
+| When does a concept earn a type of its own?                  | [ADR 0019](https://github.com/fbuireu/biancafiore/blob/main/docs/adr/0019-three-questions-before-modelling.md)                 |
+| How is code in a layer written?                              | [`CODING_STANDARDS.md`](https://github.com/fbuireu/biancafiore/blob/main/CODING_STANDARDS.md)                                  |
+| What does someone editing one layer need to know?            | the `AGENTS.md` inside that layer's folder                                                                                     |
+| What renders when, and where?                                | **[Rendering and Routing](Rendering-and-Routing)**                                                                             |
+| Why Effect for the infrastructure clients?                   | [ADR 0004](https://github.com/fbuireu/biancafiore/blob/main/docs/adr/0004-effect-for-infrastructure-clients.md)                |
 
 Neither half of the split is a matter of taste. The layer boundaries are asserted by a test that reads the imports rather than trusting the sentence above, and the vocabulary is the glossary's.

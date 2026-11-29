@@ -60,7 +60,7 @@ sequenceDiagram
 
 1. **Static assets answer first.** Whatever the build put in `dist/client`, the scripts, the stylesheets, the fonts, `robots.txt`, `/.well-known/security.txt` and the two prerendered legal pages, is served by Cloudflare before the Worker runs, with the security headers the build wrote into `_headers`.
 2. **The Workers cache answers next.** A content page is stored with a day's `max-age`, an hour of `stale-while-revalidate` and the nine content tags, so most visits end here, at the edge, without a line of the Worker running for them, because the Worker warms the cache itself: after a deploy or a publish empties it, the production cron requests every page the sitemap lists through the cache, forty a minute, and fills the tier every location reads from; in the hour after the day, the visitor still gets the stored page while the cache asks the Worker for a fresh one in the background. Because the cache answers before the Worker, a signed-in editor gets the same cached page as everyone else, without EmDash's toolbar.
-3. **On a miss, EmDash's middleware runs before the site's.** The integration registers it ahead of [`src/middleware.ts`](https://github.com/fbuireu/biancafiore/blob/main/src/middleware.ts): it opens the D1 session (an anonymous read goes to the nearest replica), answers a path an editor redirected with its 301 or 302, reads the admin session from the `SESSION` KV, and opens the preview context a [draft preview](#a-draft-preview) needs. After the page has rendered, it records the path of any 404 for the admin's *Redirects* screen, so an editor can see which old links still arrive, and switches the route cache off for that response, so no 404 is ever stored.
+3. **On a miss, EmDash's middleware runs before the site's.** The integration registers it ahead of [`src/middleware.ts`](https://github.com/fbuireu/biancafiore/blob/main/src/middleware.ts): it opens the D1 session (an anonymous read goes to the nearest replica), answers a path an editor redirected with its 301 or 302, reads the admin session from the `SESSION` KV, and opens the preview context a [draft preview](#a-draft-preview) needs. After the page has rendered, it records the path of any 404 for the admin's _Redirects_ screen, so an editor can see which old links still arrive, and switches the route cache off for that response, so no 404 is ever stored.
 4. **The site's middleware sets the security headers** on every response the Worker renders, and leaves anything under `/_emdash/` alone, because EmDash sets its own, stricter policy there. On `/_image` it also switches the route cache off for an answer that is not a 200, so a failed [image](#an-image) is never stored. On a `200` from a content route it answers `Cache-Control: max-age=60`, which Cloudflare ignores beside its own header and the browser obeys, so the page a hover prefetched, or prerendered, is the page the click shows rather than a second download; a preview and an editor's render keep EmDash's `private, no-store`, which EmDash's middleware writes after this one returns.
 5. **The page reads content through a live collection**, never through the CMS. `core/utils/entries.ts` is the one module that calls `getLiveCollection` and `getLiveEntry`; the collection's loader, in `src/application/entities`, calls `fetchEntries`, which walks every page of the query and hands the entries to the DTOs that map them into the domain. [Content Model](Content-Model) follows one entry along that path.
 6. **The response leaves with its cache rule.** Once both middlewares have returned, Astro's Cloudflare cache provider writes the route's rule into `Cloudflare-CDN-Cache-Control` and the tags into `Cache-Tag`, and the cache stores the page under them until it expires or a [publish](Publishing) purges a tag it carries. Writing them last is what lets EmDash's middleware cancel them for a 404, a preview or a signed-in editor's render. A response that leaves with no rule at all, because no route rule covers it or because it was cancelled, gets `Cloudflare-CDN-Cache-Control: no-store` from the adapter, and the cache does not store it.
@@ -71,25 +71,25 @@ sequenceDiagram
 
 ## The routes
 
-| Route | Renders | Cache | Reads from EmDash |
-|---|---|---|---|
-| `/` | on request | content rule | the site's Author, the site settings, the Projects, the Testimonials, the head of the Blog |
-| `/about` | on request | content rule | the Cities, the site's Author, the Blog |
-| `/contact` | on request | none | the head of the Blog; the form posts to a server action, which writes to Turso ([Contact Form](Contact-Form)) |
-| `/projects` | on request | content rule | the Projects |
-| `/articles` | on request | content rule | every Article |
-| `/articles/[...slug]` | on request | content rule; a preview answers `private, no-store` and is never stored | the Article whole, its hand-picked Related Articles, every Article for the inferred ones, and the preview the link names |
-| `/tags` | on request | content rule | the Tag Index |
-| `/tags/[slug]` | on request | content rule | the Tag or Author Tag, every Article |
-| `/privacy-policy`, `/terms-and-conditions` | at build, served as assets | the assets' own | nothing: the chrome takes the settings' and the menus' defaults |
-| `/rss.xml` | on request | content rule | every Article, the site settings |
-| `/sitemap.xml` | on request | content rule | every Article, the Tag Index |
-| `/sitemap-index.xml` | a redirect to `/sitemap.xml` | none | nothing |
-| `/404` | on request, for every unknown path | none: `no-store`, like every 404 | the head of the Blog |
-| `/500` | on request, after an unhandled error | none | nothing of its own |
-| `/_emdash/admin`, `/_emdash/api/…` | by EmDash | `private, no-store` | what the admin edits |
-| `/_emdash/api/media/file/…` | by EmDash | `public, max-age=0, must-revalidate` for an image | the file, from R2 |
-| `/_image?href=…` | by EmDash's image endpoint | image rule, a 200 alone; the browser keeps a 200 for the same day | an EmDash media file from R2, resized by the `IMAGES` binding; an imported image from the assets |
+| Route                                      | Renders                              | Cache                                                                   | Reads from EmDash                                                                                                        |
+| ------------------------------------------ | ------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `/`                                        | on request                           | content rule                                                            | the site's Author, the site settings, the Projects, the Testimonials, the head of the Blog                               |
+| `/about`                                   | on request                           | content rule                                                            | the Cities, the site's Author, the Blog                                                                                  |
+| `/contact`                                 | on request                           | none                                                                    | the head of the Blog; the form posts to a server action, which writes to Turso ([Contact Form](Contact-Form))            |
+| `/projects`                                | on request                           | content rule                                                            | the Projects                                                                                                             |
+| `/articles`                                | on request                           | content rule                                                            | every Article                                                                                                            |
+| `/articles/[...slug]`                      | on request                           | content rule; a preview answers `private, no-store` and is never stored | the Article whole, its hand-picked Related Articles, every Article for the inferred ones, and the preview the link names |
+| `/tags`                                    | on request                           | content rule                                                            | the Tag Index                                                                                                            |
+| `/tags/[slug]`                             | on request                           | content rule                                                            | the Tag or Author Tag, every Article                                                                                     |
+| `/privacy-policy`, `/terms-and-conditions` | at build, served as assets           | the assets' own                                                         | nothing: the chrome takes the settings' and the menus' defaults                                                          |
+| `/rss.xml`                                 | on request                           | content rule                                                            | every Article, the site settings                                                                                         |
+| `/sitemap.xml`                             | on request                           | content rule                                                            | every Article, the Tag Index                                                                                             |
+| `/sitemap-index.xml`                       | a redirect to `/sitemap.xml`         | none                                                                    | nothing                                                                                                                  |
+| `/404`                                     | on request, for every unknown path   | none: `no-store`, like every 404                                        | the head of the Blog                                                                                                     |
+| `/500`                                     | on request, after an unhandled error | none                                                                    | nothing of its own                                                                                                       |
+| `/_emdash/admin`, `/_emdash/api/…`         | by EmDash                            | `private, no-store`                                                     | what the admin edits                                                                                                     |
+| `/_emdash/api/media/file/…`                | by EmDash                            | `public, max-age=0, must-revalidate` for an image                       | the file, from R2                                                                                                        |
+| `/_image?href=…`                           | by EmDash's image endpoint           | image rule, a 200 alone; the browser keeps a 200 for the same day       | an EmDash media file from R2, resized by the `IMAGES` binding; an imported image from the assets                         |
 
 The **content rule** is the one `CONTENT_CACHE` in [`src/const/contentCache.ts`](https://github.com/fbuireu/biancafiore/blob/main/src/const/contentCache.ts) holds for every route in `CONTENT_ROUTES`: a day's `max-age`, an hour of `stale-while-revalidate`, and the tags of every content collection, of the `tag` taxonomy, of the bylines, of the site settings and of the two menus. Every content route carries every tag, because a page reads more than it looks like it does (the Article page reads every Article to infer its Related Articles) and a missing tag is a page a day stale.
 
@@ -134,14 +134,14 @@ The same 500 answers a request whose content is broken rather than unreachable: 
 
 ## The 500 page and its reference
 
-When a request throws and the 500 page can render, the visitor reads *Reference: 500 · 1a2b3c4d*: eight hexadecimal characters `createErrorReference` draws for that request. `500.astro` logs the error in the same breath, as one line through `@infrastructure/logging/logger.ts`:
+When a request throws and the 500 page can render, the visitor reads _Reference: 500 · 1a2b3c4d_: eight hexadecimal characters `createErrorReference` draws for that request. `500.astro` logs the error in the same breath, as one line through `@infrastructure/logging/logger.ts`:
 
-- `message` is *Unhandled server error*, at `level` `error`;
+- `message` is _Unhandled server error_, at `level` `error`;
 - `path` is the path the visitor asked for, without its query string;
 - `reference` is the eight characters on the visitor's screen;
 - `error` holds the error's message, name and stack.
 
-Logs and traces leave the Worker through Cloudflare's export to Better Stack ([CI/CD](CI-CD) says how), so a visitor who quotes the reference is one query away from their line: filter on `reference`. The page prints the reference and never the error, because what failed is for the log and not for the visitor. A 500 page reached directly, with no error behind it, prints *Reference: 500* alone and logs nothing.
+Logs and traces leave the Worker through Cloudflare's export to Better Stack ([CI/CD](CI-CD) says how), so a visitor who quotes the reference is one query away from their line: filter on `reference`. The page prints the reference and never the error, because what failed is for the log and not for the visitor. A 500 page reached directly, with no error behind it, prints _Reference: 500_ alone and logs nothing.
 
 ---
 

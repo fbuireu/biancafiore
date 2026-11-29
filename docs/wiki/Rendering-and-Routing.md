@@ -8,20 +8,20 @@ The admin lives on the same origin, at `/_emdash/admin`, and EmDash's API under 
 
 ## The routes
 
-| Route | What it serves |
-|---|---|
-| `/` | Home: a welcome, the Projects, the Testimonials and the first Articles of the Blog |
-| `/about` | The Author's biography, and the Cities globe |
-| `/contact` | The contact form, backed by a server action |
-| `/projects` | The portfolio |
-| `/articles` | The Blog, led by the Featured Article |
-| `/articles/[...slug]` | An Article |
-| `/tags` | The Tag Index, A to Z |
-| `/tags/[slug]` | A Tag, or an Author Tag |
-| `/privacy-policy`, `/terms-and-conditions` | Legal |
-| `/rss.xml` | The feed, re-sorted by publish date rather than by the Author's preference |
-| `/sitemap.xml` | Every published page, rendered on request; `/sitemap-index.xml` redirects to it |
-| `/404`, `/500` | Errors |
+| Route                                      | What it serves                                                                     |
+| ------------------------------------------ | ---------------------------------------------------------------------------------- |
+| `/`                                        | Home: a welcome, the Projects, the Testimonials and the first Articles of the Blog |
+| `/about`                                   | The Author's biography, and the Cities globe                                       |
+| `/contact`                                 | The contact form, backed by a server action                                        |
+| `/projects`                                | The portfolio                                                                      |
+| `/articles`                                | The Blog, led by the Featured Article                                              |
+| `/articles/[...slug]`                      | An Article                                                                         |
+| `/tags`                                    | The Tag Index, A to Z                                                              |
+| `/tags/[slug]`                             | A Tag, or an Author Tag                                                            |
+| `/privacy-policy`, `/terms-and-conditions` | Legal                                                                              |
+| `/rss.xml`                                 | The feed, re-sorted by publish date rather than by the Author's preference         |
+| `/sitemap.xml`                             | Every published page, rendered on request; `/sitemap-index.xml` redirects to it    |
+| `/404`, `/500`                             | Errors                                                                             |
 
 **One module spells a content URL.** A route table turns a Slug into a path, and one helper folds in the origin: it is the tree's only reader of the site URL, so a canonical URL and a JSON-LD URL cannot disagree about where the site lives. Nothing concatenates a route constant with a slug.
 

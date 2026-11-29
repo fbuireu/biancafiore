@@ -19,19 +19,19 @@ An Astro SSR site on Cloudflare Workers, with editorial content authored in a se
 
 ## Quick Navigation
 
-| Page | Description |
-|------|-------------|
-| **[Getting Started](Getting-Started)** | Install, env, dev server, the checks |
-| **[Architecture](Architecture)** | The layers, and how much DDD this tree takes |
-| **[Content Model](Content-Model)** | The domain vocabulary, and how the CMS reaches it |
-| **[Rendering and Routing](Rendering-and-Routing)** | What renders on request, what the cache holds, and `HIDE_CHROME` |
-| **[Request Lifecycle](Request-Lifecycle)** | A request from the browser through the Workers cache to D1, the routes, images, draft previews, and what a visitor gets when something fails |
-| **[Publishing](Publishing)** | What a save in the CMS purges, what purges nothing, and the email the CMS sends |
-| **[Contact Form](Contact-Form)** | A submission step by step: reCAPTCHA, the cooldown, Resend and Turso, and every way it can fail |
-| **[Consent and Analytics](Consent-and-Analytics)** | The cookie banner, and the two ways analytics wait for it |
-| **[Styling](Styling)** | The cascade layers, the token system, the colour scheme |
-| **[CI/CD](CI-CD)** | The pipeline, the deploys, the smoke run and the rollback, the secrets, the rulesets and the limits |
-| **[Troubleshooting](Troubleshooting)** | The failures that have actually happened here |
+| Page                                               | Description                                                                                                                                  |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **[Getting Started](Getting-Started)**             | Install, env, dev server, the checks                                                                                                         |
+| **[Architecture](Architecture)**                   | The layers, and how much DDD this tree takes                                                                                                 |
+| **[Content Model](Content-Model)**                 | The domain vocabulary, and how the CMS reaches it                                                                                            |
+| **[Rendering and Routing](Rendering-and-Routing)** | What renders on request, what the cache holds, and `HIDE_CHROME`                                                                             |
+| **[Request Lifecycle](Request-Lifecycle)**         | A request from the browser through the Workers cache to D1, the routes, images, draft previews, and what a visitor gets when something fails |
+| **[Publishing](Publishing)**                       | What a save in the CMS purges, what purges nothing, and the email the CMS sends                                                              |
+| **[Contact Form](Contact-Form)**                   | A submission step by step: reCAPTCHA, the cooldown, Resend and Turso, and every way it can fail                                              |
+| **[Consent and Analytics](Consent-and-Analytics)** | The cookie banner, and the two ways analytics wait for it                                                                                    |
+| **[Styling](Styling)**                             | The cascade layers, the token system, the colour scheme                                                                                      |
+| **[CI/CD](CI-CD)**                                 | The pipeline, the deploys, the smoke run and the rollback, the secrets, the rulesets and the limits                                          |
+| **[Troubleshooting](Troubleshooting)**             | The failures that have actually happened here                                                                                                |
 
 ---
 
@@ -39,13 +39,13 @@ An Astro SSR site on Cloudflare Workers, with editorial content authored in a se
 
 This wiki is the shape, not the rules. Anything normative lives in the repository, where a test asserts what it can: restating it here would be another copy that nothing checks.
 
-| Question | Where |
-|---|---|
-| What does a domain word mean, and what does it displace? | [`GLOSSARY.md`](https://github.com/fbuireu/biancafiore/blob/main/GLOSSARY.md) |
+| Question                                                         | Where                                                                                         |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| What does a domain word mean, and what does it displace?         | [`GLOSSARY.md`](https://github.com/fbuireu/biancafiore/blob/main/GLOSSARY.md)                 |
 | How is code written here, and what does a review hold a diff to? | [`CODING_STANDARDS.md`](https://github.com/fbuireu/biancafiore/blob/main/CODING_STANDARDS.md) |
-| What does someone editing one folder need to know? | the `AGENTS.md` inside that folder |
-| Why was a decision made this way? | [`docs/adr/`](https://github.com/fbuireu/biancafiore/tree/main/docs/adr) |
-| How do I contribute? | [`CONTRIBUTING.md`](https://github.com/fbuireu/biancafiore/blob/main/.github/CONTRIBUTING.md) |
+| What does someone editing one folder need to know?               | the `AGENTS.md` inside that folder                                                            |
+| Why was a decision made this way?                                | [`docs/adr/`](https://github.com/fbuireu/biancafiore/tree/main/docs/adr)                      |
+| How do I contribute?                                             | [`CONTRIBUTING.md`](https://github.com/fbuireu/biancafiore/blob/main/.github/CONTRIBUTING.md) |
 
 ---
 

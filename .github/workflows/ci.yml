@@ -203,7 +203,7 @@ jobs:
     permissions:
       pull-requests: write
     env:
-      PREVIEW_MARKER: '<!-- preview-deployment -->'
+      PREVIEW_MARKER: "<!-- preview-deployment -->"
       PREVIEW_URL: https://pr-${{ github.event.pull_request.number }}-biancafiore-development.fbuireu.workers.dev
     steps:
       - name: Find existing comment

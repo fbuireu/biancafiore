@@ -101,7 +101,7 @@ The few plain-text lines that stand for an Article in listings and metadata, wri
 _Avoid_: excerpt, summary, teaser, abstract, blurb.
 
 **Related Articles**:
-The set of *other* Articles shown alongside a given one: either hand-picked by the Author or, failing that, inferred from shared Tags. Never the Article itself, whichever way the set was arrived at.
+The set of _other_ Articles shown alongside a given one: either hand-picked by the Author or, failing that, inferred from shared Tags. Never the Article itself, whichever way the set was arrived at.
 _Avoid_: recommended, suggested, more like this, see also.
 
 **Table of Contents**:

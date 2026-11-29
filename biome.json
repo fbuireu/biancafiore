@@ -1,7 +1,7 @@
 {
 	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
 	"files": {
-		"includes": ["**", "!**/public/**/*", "!**/emdash-env.d.ts"]
+		"includes": ["**", "!**/public/**/*", "!**/emdash-env.d.ts", "!**/CHANGELOG.md"]
 	},
 	"vcs": {
 		"enabled": true,
@@ -24,16 +24,6 @@
 	"css": {
 		"formatter": {
 			"enabled": true
-		}
-	},
-	"markdown": {
-		"formatter": {
-			"enabled": false
-		}
-	},
-	"yaml": {
-		"formatter": {
-			"enabled": false
 		}
 	},
 	"linter": {

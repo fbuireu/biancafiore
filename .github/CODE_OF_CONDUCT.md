@@ -78,8 +78,8 @@ This Code of Conduct is adapted from the [Contributor Covenant][homepage],
 version 2.1, available at
 [https://www.contributor-covenant.org/version/2/1/code_of_conduct.html][v2.1].
 
-The adaptation is not verbatim. Version 2.1 ships a four-tier *Enforcement
-Guidelines* ladder (correction, warning, temporary ban, permanent ban); this
+The adaptation is not verbatim. Version 2.1 ships a four-tier _Enforcement
+Guidelines_ ladder (correction, warning, temporary ban, permanent ban); this
 project condenses it into the single paragraph above, because one maintainer
 applying four documented tiers is ceremony rather than protection. Nothing else
 of substance was removed, and the standards and scope above are the 2.1 text.

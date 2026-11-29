@@ -8,7 +8,7 @@ Accepted. Amended 2026-10-02: the person a Testimonial quotes is a Quotee in the
 
 ## Context
 
-[ADR 0012](./0012-pragmatic-ddd-domain-layer-anti-corruption-layer.md) settled *where* modelling lives: a domain layer of schemas and pure rules behind a Contentful anti-corruption layer. It did not settle *how much* of it to do, and that omission has a cost in both directions.
+[ADR 0012](./0012-pragmatic-ddd-domain-layer-anti-corruption-layer.md) settled _where_ modelling lives: a domain layer of schemas and pure rules behind a Contentful anti-corruption layer. It did not settle _how much_ of it to do, and that omission has a cost in both directions.
 
 Modelling too little is the familiar one: a raw union cast to its resolved half, a business rule copied into helper after helper, an editorial pairing that only holds because nobody has broken it yet. Modelling too much is quieter and, in a tree this size, more expensive. A branded type threaded through the Zod schemas, Astro's `CollectionEntry` typing and `reference()` is not free; a wrapper whose only consumer is the test that constructs it is worse than the primitive it replaced, because it reads as a guarantee and is not one.
 

@@ -50,7 +50,7 @@ Deliberate. A malformed publish date, an Article no byline credits, or an Origin
 
 ## A page answers 500 with an empty body
 
-The site's own 500 page could not render either. It reads the site settings and the footer menu from EmDash like every other page, so when D1 is unreachable the error page fails too and Astro answers a bare 500. Cached pages keep answering meanwhile, and the log still holds the *Unhandled server error* line with its `reference`. [Request Lifecycle](Request-Lifecycle#when-the-database-is-down) walks through it.
+The site's own 500 page could not render either. It reads the site settings and the footer menu from EmDash like every other page, so when D1 is unreachable the error page fails too and Astro answers a bare 500. Cached pages keep answering meanwhile, and the log still holds the _Unhandled server error_ line with its `reference`. [Request Lifecycle](Request-Lifecycle#when-the-database-is-down) walks through it.
 
 ---
 

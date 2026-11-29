@@ -42,7 +42,7 @@ which is why the code stays a plain `{ code, message }` and only `index.ts` know
   over email and date, which is what the cooldown query reads), and `saveContact` declares `DatabaseError`
   alone. So two submissions for the same address that race past the check do not collide: both mails go out,
   both visitors are answered `ok`, and two rows are written. By the time the second insert happens the loser's
-  message *has* been delivered, so answering "you already contacted" would be false, and the next submission
+  message _has_ been delivered, so answering "you already contacted" would be false, and the next submission
   from that address is inside the cooldown and refused normally. A unique constraint would not reach the
   `UNAUTHORIZED` path either: `submitContact` logs and swallows every failure of that step.
 - **The answer is decided inside the Effect and thrown outside it.** In `answerContact`, `Effect.matchCauseEffect` folds both
@@ -58,7 +58,7 @@ which is why the code stays a plain `{ code, message }` and only `index.ts` know
   for that log to be part of the program. Never throw an `ActionError` from inside the program: it would
   arrive as a defect, `Cause.findErrorOption` would find no failure, and the mapping would be lost. That last
   sentence is a test: `errorResponse.test.ts` dies with a `ValidationError` and asserts the generic 500.
-- **Step order is load-bearing**: validate → verify reCAPTCHA → duplicate check → send email → save. The reCAPTCHA check runs *after* schema validation, so a malformed payload is rejected without
+- **Step order is load-bearing**: validate → verify reCAPTCHA → duplicate check → send email → save. The reCAPTCHA check runs _after_ schema validation, so a malformed payload is rejected without
   spending a verification call. The email goes out **before** the row is written because the row stores the
   Resend `emailId` (an `EmailId`, which only the email step can mint), so that order cannot simply be swapped.
 - **A failed `saveContact` is logged, not raised.** Once the mail is away the visitor's message has reached

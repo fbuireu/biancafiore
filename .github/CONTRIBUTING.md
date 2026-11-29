@@ -8,7 +8,7 @@ commit.
 If you want the shape of the codebase, that is [AGENTS.md](../AGENTS.md) and the nested guides it links. If
 you want how code here is written, and what a review holds a diff to, that is
 [CODING_STANDARDS.md](../CODING_STANDARDS.md). If you want the vocabulary, that is [GLOSSARY.md](../GLOSSARY.md).
-If you want the *why*, that is [docs/adr/](../docs/adr/).
+If you want the _why_, that is [docs/adr/](../docs/adr/).
 
 ## Code of Conduct
 
@@ -46,7 +46,7 @@ Use the [documentation template](ISSUE_TEMPLATE/documentation.yml), or just open
 user-facing documentation is the [wiki](../docs/wiki/), edited **in this repository** and published by
 [`sync-wiki.yml`](./workflows/sync-wiki.yml) on every push touching it, so an edit made in the wiki UI is
 overwritten on the next sync. The agent-facing guides (`AGENTS.md` and friends) and `CODING_STANDARDS.md` are
-held to the code by a test, so read *The docs are part of the change* below before editing one.
+held to the code by a test, so read _The docs are part of the change_ below before editing one.
 
 ## Getting started
 
@@ -104,13 +104,13 @@ reviewer checks by hand.
 Conventional Commits, enforced by commitlint on `commit-msg`. semantic-release owns versioning, so the type
 you choose is the version bump you get.
 
-| Type | Bump | Example |
-| --- | --- | --- |
-| `feat` | minor | `feat: add a reading-time estimate to articles` |
-| `fix` | patch | `fix: keep the table of contents in view on scroll` |
-| `perf` | patch | `perf: prerender the tag pages` |
-| `revert` | patch, only with git's revert line in the body | `revert: feat: add a reading-time estimate to articles` |
-| `docs`, `style`, `refactor`, `test`, `chore`, `ci`, `build` | none | `docs: correct the article glossary entry` |
+| Type                                                        | Bump                                           | Example                                                 |
+| ----------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------- |
+| `feat`                                                      | minor                                          | `feat: add a reading-time estimate to articles`         |
+| `fix`                                                       | patch                                          | `fix: keep the table of contents in view on scroll`     |
+| `perf`                                                      | patch                                          | `perf: prerender the tag pages`                         |
+| `revert`                                                    | patch, only with git's revert line in the body | `revert: feat: add a reading-time estimate to articles` |
+| `docs`, `style`, `refactor`, `test`, `chore`, `ci`, `build` | none                                           | `docs: correct the article glossary entry`              |
 
 Breaking changes take a `!` after the type or a `BREAKING CHANGE:` footer, and bump the major.
 

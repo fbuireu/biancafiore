@@ -2,9 +2,9 @@
 
 What a review checks a diff against. The words are the ones [GLOSSARY.md](./GLOSSARY.md) defines, the reasons are in [docs/adr/](./docs/adr/), and what an implementer needs while working is in the `AGENTS.md` guides.
 
-**hard** marks a rule whose breach is a defect: report it with the rule. **judgement** marks a call the reviewer weighs against the diff: report it as a question. A rule here outranks the smell baseline; where it endorses something a smell would flag, the case is listed under *Deliberate overrides of the smell baseline* at the end.
+**hard** marks a rule whose breach is a defect: report it with the rule. **judgement** marks a call the reviewer weighs against the diff: report it as a question. A rule here outranks the smell baseline; where it endorses something a smell would flag, the case is listed under _Deliberate overrides of the smell baseline_ at the end.
 
-Every rule carries an id, and a finding cites it with this file: `CODING_STANDARDS.md A3`. An id is never reused, so a retired rule leaves a gap in its section's numbering. A rule marked *check pending* is mechanical, and it leaves this body in the commit that lands its check. The process around a change (commit types, the pull request title a squash merge lands) is [CONTRIBUTING.md](./.github/CONTRIBUTING.md)'s.
+Every rule carries an id, and a finding cites it with this file: `CODING_STANDARDS.md A3`. An id is never reused, so a retired rule leaves a gap in its section's numbering. A rule marked _check pending_ is mechanical, and it leaves this body in the commit that lands its check. The process around a change (commit types, the pull request title a squash merge lands) is [CONTRIBUTING.md](./.github/CONTRIBUTING.md)'s.
 
 ## Tooling already enforces
 
@@ -154,7 +154,7 @@ No rule below restates these, and a diff that breaks one fails CI:
 ## Workflows
 
 - `C1` **hard**: Move a `uses:` pin's SHA and the version or branch in its trailing comment together, because the SHA is what runs, the comment is the only thing that makes it legible, and Renovate maintains both halves.
-- `C2` **hard**: Put the reason for a line of YAML in the commit message, the pull request, an ADR or a rule here, and a gotcha an implementer would otherwise trip on in the *Gotchas* of [AGENTS.md](./AGENTS.md).
+- `C2` **hard**: Put the reason for a line of YAML in the commit message, the pull request, an ADR or a rule here, and a gotcha an implementer would otherwise trip on in the _Gotchas_ of [AGENTS.md](./AGENTS.md).
 
 ## Docs
 

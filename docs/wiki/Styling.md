@@ -22,13 +22,13 @@ Cascade correctness depends on that order. Every file opens by naming its slot a
 
 The token families are derived rather than listed.
 
-| Family | How it works |
-|---|---|
-| **Colour** | An oklch base per family with light and dark steps derived through `color-mix`. The semantic tokens are the `light-dark()` pairs |
+| Family         | How it works                                                                                                                                                    |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Colour**     | An oklch base per family with light and dark steps derived through `color-mix`. The semantic tokens are the `light-dark()` pairs                                |
 | **Type scale** | Fully derived: a ratio builds the minimum ladder, per-level growth builds the maximum, and each size is a `clamp()` between them, rounded for baseline snapping |
-| **Rhythm** | Vertical spacing derives from a rhythm token, not from arbitrary pixel margins |
-| **Spacing** | A ramp of viewport clamps |
-| **Layout** | Named measures, which are widths and never query conditions: a container query cannot read a custom property in its condition |
+| **Rhythm**     | Vertical spacing derives from a rhythm token, not from arbitrary pixel margins                                                                                  |
+| **Spacing**    | A ramp of viewport clamps                                                                                                                                       |
+| **Layout**     | Named measures, which are widths and never query conditions: a container query cannot read a custom property in its condition                                   |
 
 The type ladder is viewport-driven, so type that must scale with its **container** opts out with a container-relative clamp instead. That is sanctioned, and the components doing it are a census in the styles guide: reaching for one in a further component means adding it to that list. The docs test pins those lists, so a new exception cannot appear quietly.
 

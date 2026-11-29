@@ -1,8 +1,8 @@
 name: Content Issue
 description: Report a typo, a broken link or a mistake in an article, a project or a page
-title: '[Content]: '
-labels: ['content', 'triage']
-assignees: ['fbuireu']
+title: "[Content]: "
+labels: ["content", "triage"]
+assignees: ["fbuireu"]
 body:
   - type: markdown
     attributes:

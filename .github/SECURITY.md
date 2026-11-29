@@ -7,10 +7,10 @@ This is a continuously deployed personal website, not a versioned library:
 that deployment is the only supported version. There is nothing older to
 patch; fixes ship by deploying.
 
-| Component | Supported |
-| --- | --- |
+| Component                  | Supported                     |
+| -------------------------- | ----------------------------- |
 | The site, `biancafiore.me` | The latest deploy from `main` |
-| Anything older | No |
+| Anything older             | No                            |
 
 ## Scope
 
@@ -56,7 +56,7 @@ Please check these before reporting:
   the edge, and a browser gets both. It is a Cloudflare setting, not a finding
   against the site. `/sitemap-index.xml` only redirects to `/sitemap.xml`.
 
-A report that one of these exposes something *beyond* its documented scope is
+A report that one of these exposes something _beyond_ its documented scope is
 very much welcome.
 
 ## Reporting a Vulnerability

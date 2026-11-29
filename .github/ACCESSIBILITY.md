@@ -8,7 +8,7 @@ barrier, and what a pull request has to keep working.
 ## What the site does
 
 - **A declared language.** Every page declares British English, so a screen reader reads it with the right voice.
-- **A link past the header.** The first Tab on a page reaches *Skip to content*, which appears over the header and
+- **A link past the header.** The first Tab on a page reaches _Skip to content_, which appears over the header and
   moves focus into the page's main content, so the logo, the links and the menu button need not be tabbed through on
   every page. It is not offered while the menu is open, because the page behind the menu cannot be reached.
 - **Visible focus.** Links and controls show a focus ring when reached with the keyboard.
@@ -16,18 +16,18 @@ barrier, and what a pull request has to keep working.
   cannot be reached with Tab or a screen reader.
 - **A contact form that explains itself.** A field with an error is marked invalid and points at its message. A
   failed send is announced at once, a successful one without interrupting.
-- **Contact tabs.** *Email me* and the booking tab follow the tab pattern: the arrow keys move between them.
+- **Contact tabs.** _Email me_ and the booking tab follow the tab pattern: the arrow keys move between them.
 - **Less motion.** With your system's reduce-motion setting on, the scroll-driven reveals, the page transitions and
   the globe's rotation stop, and the contact form skips its animation delays.
 - **A dark theme.** The switch in the footer turns it on. The site opens light whatever your system prefers, and
   remembers your choice.
 
 The booking calendar on the Contact page is Calendly's embedded widget, so how well it works with assistive
-technology is down to Calendly. If you cannot use it, the *Email me* tab on the same page reaches the same person.
+technology is down to Calendly. If you cannot use it, the _Email me_ tab on the same page reaches the same person.
 
 Articles, projects and testimonials are written in the CMS, not in this repository, so their headings, link text
-and image descriptions are set there. For the images in an article's body, the editor offers an *Image description*
-field, and a *Decorative image (no description)* switch on a split block, so an image has no description only when
+and image descriptions are set there. For the images in an article's body, the editor offers an _Image description_
+field, and a _Decorative image (no description)_ switch on a split block, so an image has no description only when
 that was chosen. An article cannot be published or scheduled while one of its images has neither, and the CMS says
 which image. An image saved before this rule with neither is read to a screen reader as nothing at all. It is never
 given the article's title in place of a description. Images that are not in an article's body, such as the featured
@@ -61,7 +61,7 @@ Include as much of this as you can:
 
 - What you were trying to do, and what happened instead.
 - The page URL.
-- Your browser, operating system and device, in the form's *Browser and OS* field.
+- Your browser, operating system and device, in the form's _Browser and OS_ field.
 - Any assistive technology you use, such as a screen reader, magnifier or voice control, and its version. It goes
   in the same field.
 - Settings that change how pages look or move: zoom or text size, high contrast or forced colours, dark mode,
