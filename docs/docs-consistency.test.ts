@@ -179,6 +179,10 @@ const KEYFRAMES_DECLARATION = /@keyframes\s+([\w-]+)/g;
 const ANIMATION_PROPERTY = /^animation(?:-name)?\s*:/;
 const ANIMATION_VALUE_SEPARATOR = /[\s,]+/;
 const ANIMATIONS_STYLESHEET = "src/ui/styles/global/animations.css";
+const MARKDOWN_TABLE_ROW = /^\|.*\|$/;
+const MARKDOWN_TABLE_DELIMITER_ROW = /^\|(?:\s*:?-+:?\s*\|)+$/;
+const MARKDOWN_TABLE_DELIMITER_DASHES = /-+/g;
+const MARKDOWN_TABLE_PADDING = / {2,}\|/g;
 const VENDOR_STYLESHEET = "src/ui/styles/vendor/cookie-consent.css";
 const NOT_ARGUMENT = /:not\([^)]*\)/g;
 const STRETCH_ARROW_SVG_PATH = /<path class="stretch-arrow__(\w+)" d="([^"]+)"/g;
@@ -243,7 +247,7 @@ const INVERTED_SECTION_MIX = "inverted-color-scheme";
 const INVERTED_SECTION_MARKUP = /class="([^"]*inverted-color-scheme[^"]*)"/g;
 const MODIFIER_BLOCK_DECLARATION = /^\t\.([a-z-]+)[^{\n]*\{/gm;
 const MIXED_UTILITY_TABLE_ROW = /^\| `([a-z][a-z-]*)` \| [^|]+ \|$/gm;
-const MIXED_UTILITY_BULLET = /^\t- `([a-z][a-z-]*)`: /gm;
+const MIXED_UTILITY_BULLET = /^(?:\t| {2,})- `([a-z][a-z-]*)`: /gm;
 const STANDALONE_MODIFIER_CLASS = /\.--[\w-]+/g;
 const SMACSS_STATE_CLASS = /\.(?:is|has)-[\w-]+/g;
 const ANY_CLASS_TOKEN = /\.(-{0,2}[a-zA-Z_][\w-]*)/g;
@@ -409,7 +413,18 @@ const QUOTED_GLOB = /"([^"]+)"/g;
 const GLOB_TOKEN = /\*\*\/|\*\*|\*|\{[^}]*\}|[.+?^$()|[\]\\]/g;
 
 const toPosix = (value: string): string => value.split("\\").join("/");
-const read = (relativePath: string): string => readFileSync(join(ROOT, relativePath), "utf8").split("\r\n").join("\n");
+const unpadTableRow = (line: string): string => {
+	if (!MARKDOWN_TABLE_ROW.test(line)) return line;
+	if (MARKDOWN_TABLE_DELIMITER_ROW.test(line)) return line.replace(MARKDOWN_TABLE_DELIMITER_DASHES, "---");
+
+	return line.replace(MARKDOWN_TABLE_PADDING, " |");
+};
+
+const read = (relativePath: string): string => {
+	const text = readFileSync(join(ROOT, relativePath), "utf8").split("\r\n").join("\n");
+
+	return relativePath.endsWith(".md") ? text.split("\n").map(unpadTableRow).join("\n") : text;
+};
 const readJson = (relativePath: string): unknown => JSON.parse(read(relativePath));
 const exists = (relativePath: string): boolean => existsSync(join(ROOT, relativePath));
 
@@ -817,11 +832,11 @@ const animationNamesIn = (stylesheet: string): string[] =>
 		.flatMap(({ declaration }) => declaration.replace(ANIMATION_PROPERTY, "").trim().split(ANIMATION_VALUE_SEPARATOR));
 
 const misplacedKeyframes = (sheets: Map<string, string>): string[] => {
-	const read = new Set([...sheets.values()].flatMap(animationNamesIn));
+	const animated = new Set([...sheets.values()].flatMap(animationNamesIn));
 
 	return [...sheets].flatMap(([file, css]) =>
 		keyframesDeclaredIn(css).flatMap((name) => {
-			if (!read.has(name)) return [`${file}: ${name} is read by no stylesheet`];
+			if (!animated.has(name)) return [`${file}: ${name} is read by no stylesheet`];
 
 			return file === ANIMATIONS_STYLESHEET ? [] : [`${file}: ${name} belongs in ${ANIMATIONS_STYLESHEET}`];
 		}),
