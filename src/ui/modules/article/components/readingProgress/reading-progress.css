@@ -22,13 +22,3 @@
 		}
 	}
 }
-
-@keyframes reading-progress {
-	from {
-		scale: 0 1;
-	}
-
-	to {
-		scale: 1 1;
-	}
-}

@@ -178,7 +178,7 @@ const STOPPED_ANIMATION = /^animation\s*:\s*none\s*!important$/;
 const KEYFRAMES_DECLARATION = /@keyframes\s+([\w-]+)/g;
 const ANIMATION_PROPERTY = /^animation(?:-name)?\s*:/;
 const ANIMATION_VALUE_SEPARATOR = /[\s,]+/;
-const GLOBAL_CASCADE = "src/ui/styles/";
+const ANIMATIONS_STYLESHEET = "src/ui/styles/global/animations.css";
 const VENDOR_STYLESHEET = "src/ui/styles/vendor/cookie-consent.css";
 const NOT_ARGUMENT = /:not\([^)]*\)/g;
 const STRETCH_ARROW_SVG_PATH = /<path class="stretch-arrow__(\w+)" d="([^"]+)"/g;
@@ -817,25 +817,13 @@ const animationNamesIn = (stylesheet: string): string[] =>
 		.flatMap(({ declaration }) => declaration.replace(ANIMATION_PROPERTY, "").trim().split(ANIMATION_VALUE_SEPARATOR));
 
 const misplacedKeyframes = (sheets: Map<string, string>): string[] => {
-	const readersOf = (name: string) =>
-		[...sheets].filter(([, css]) => animationNamesIn(css).includes(name)).map(([file]) => file);
+	const read = new Set([...sheets.values()].flatMap(animationNamesIn));
 
 	return [...sheets].flatMap(([file, css]) =>
 		keyframesDeclaredIn(css).flatMap((name) => {
-			const readers = readersOf(name);
-			const inGlobalCascade = file.startsWith(GLOBAL_CASCADE);
+			if (!read.has(name)) return [`${file}: ${name} is read by no stylesheet`];
 
-			if (readers.length === 0) return [`${file}: ${name} is read by no stylesheet`];
-
-			if (inGlobalCascade) {
-				return readers.length === 1 && !readers[0].startsWith(GLOBAL_CASCADE)
-					? [`${file}: ${name} is read only by ${readers[0]}, which should declare it`]
-					: [];
-			}
-
-			return readers.length === 1 && readers[0] === file
-				? []
-				: [`${file}: ${name} is read by ${readers.join(", ")}, so only the global cascade can declare it`];
+			return file === ANIMATIONS_STYLESHEET ? [] : [`${file}: ${name} belongs in ${ANIMATIONS_STYLESHEET}`];
 		}),
 	);
 };
@@ -2590,8 +2578,8 @@ describe("styles guide: derived constants and source order", () => {
 		}
 	});
 
-	it("declares a keyframes block in the one stylesheet that reads it, and in the global cascade only for a global stylesheet or for two readers, since a stylesheet loads only where its component renders", () => {
-		expect(guide).toContain("`@keyframes` sit beside the stylesheet that reads them");
+	it("declares every keyframes block in global/animations.css, whichever stylesheet reads it, and none that no stylesheet reads", () => {
+		expect(guide).toContain("every `@keyframes` lives in `global/animations.css`");
 
 		const sheets = new Map(
 			walk("src")
@@ -2599,32 +2587,33 @@ describe("styles guide: derived constants and source order", () => {
 				.map((file) => [file, read(file)]),
 		);
 		const declared = [...sheets].flatMap(([file, css]) => keyframesDeclaredIn(css).map((name) => ({ file, name })));
-		const global = "src/ui/styles/global/animations.css";
 		const keyframes = "@keyframes a { to { opacity: 1; } }";
 		const sample = (files: Record<string, string>) => misplacedKeyframes(new Map(Object.entries(files)));
 
-		expect(sample({ [global]: keyframes, "src/ui/modules/x/x.css": ".x { animation: a 1s linear both; }" })).toEqual([
-			`${global}: a is read only by src/ui/modules/x/x.css, which should declare it`,
-		]);
+		expect(
+			sample({ [ANIMATIONS_STYLESHEET]: keyframes, "src/ui/modules/x/x.css": ".x { animation: a 1s linear both; }" }),
+		).toEqual([]);
 		expect(
 			sample({
-				[global]: keyframes,
+				[ANIMATIONS_STYLESHEET]: keyframes,
 				"src/ui/modules/x/x.css": ".x { animation: a 1s; }",
 				"src/ui/modules/y/y.css": ".y { animation-name: b, a; }",
 			}),
 		).toEqual([]);
-		expect(sample({ [global]: keyframes, "src/ui/styles/global/reveal.css": ".r { animation: a both; }" })).toEqual([]);
-		expect(sample({ "src/ui/modules/x/x.css": `${keyframes} .x { animation: a 1s; }` })).toEqual([]);
 		expect(
-			sample({ "src/ui/modules/x/x.css": keyframes, "src/ui/modules/y/y.css": ".y { animation: a 1s; }" }),
-		).toEqual([
-			"src/ui/modules/x/x.css: a is read by src/ui/modules/y/y.css, so only the global cascade can declare it",
+			sample({ [ANIMATIONS_STYLESHEET]: keyframes, "src/ui/styles/global/reveal.css": ".r { animation: a both; }" }),
+		).toEqual([]);
+		expect(sample({ "src/ui/modules/x/x.css": `${keyframes} .x { animation: a 1s; }` })).toEqual([
+			`src/ui/modules/x/x.css: a belongs in ${ANIMATIONS_STYLESHEET}`,
 		]);
-		expect(sample({ "src/ui/modules/x/x.css": keyframes })).toEqual([
-			"src/ui/modules/x/x.css: a is read by no stylesheet",
+		expect(sample({ "src/ui/styles/global/reveal.css": `${keyframes} .r { animation: a both; }` })).toEqual([
+			`src/ui/styles/global/reveal.css: a belongs in ${ANIMATIONS_STYLESHEET}`,
 		]);
-		expect(declared.filter(({ file }) => file.startsWith(GLOBAL_CASCADE)).length).toBeGreaterThan(0);
-		expect(declared.filter(({ file }) => !file.startsWith(GLOBAL_CASCADE)).length).toBeGreaterThan(0);
+		expect(sample({ [ANIMATIONS_STYLESHEET]: keyframes })).toEqual([
+			`${ANIMATIONS_STYLESHEET}: a is read by no stylesheet`,
+		]);
+		expect(declared.length).toBeGreaterThan(0);
+		expect(declared.every(({ file }) => file === ANIMATIONS_STYLESHEET)).toBe(true);
 		expect(misplacedKeyframes(sheets)).toEqual([]);
 	});
 

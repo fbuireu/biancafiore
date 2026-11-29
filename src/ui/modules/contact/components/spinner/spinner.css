@@ -24,13 +24,3 @@
 	opacity: var(--opacity);
 	stroke: var(--primary-light-1);
 }
-
-@keyframes travel {
-	0% {
-		stroke-dashoffset: 0;
-	}
-
-	100% {
-		stroke-dashoffset: 100;
-	}
-}

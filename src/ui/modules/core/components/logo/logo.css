@@ -68,9 +68,3 @@
 		}
 	}
 }
-
-@keyframes shrink {
-	to {
-		scale: 0.85;
-	}
-}

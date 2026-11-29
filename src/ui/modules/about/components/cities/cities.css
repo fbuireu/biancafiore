@@ -142,9 +142,3 @@
 		padding-inline: 1rem;
 	}
 }
-
-@keyframes scale-by-index {
-	to {
-		transform: scale(calc(1.1 - calc(0.05 * var(--reverse-index))));
-	}
-}
