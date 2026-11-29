@@ -38,7 +38,7 @@ export function imageAlt({ alt, decorative }: ImageAltParams): string | undefine
 export function generateTableOfContents(headings: ArticleHeading[]): TableOfContents {
 	if (headings.length < MIN_TABLE_OF_CONTENTS_HEADINGS) return [];
 
-	return headings.map(({ id, text, level, scope }) => ({ id, heading: text, level, scope }));
+	return headings.map(({ id, text, level }) => ({ id, heading: text, level }));
 }
 
 export function deriveDescription(rawDescription: string): string {

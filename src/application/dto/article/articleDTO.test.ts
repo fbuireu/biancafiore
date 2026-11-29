@@ -381,8 +381,8 @@ describe("createArticles content derivations", () => {
 		]);
 
 		expect(article.tableOfContents).toEqual([
-			{ id: "the-first-section", heading: "The First Section", level: 2, scope: "--section-1" },
-			{ id: "a-nested-one", heading: "A Nested One", level: 3, scope: "--section-2" },
+			{ id: "the-first-section", heading: "The First Section", level: 2 },
+			{ id: "a-nested-one", heading: "A Nested One", level: 3 },
 		]);
 	});
 
@@ -401,7 +401,7 @@ describe("createArticles content derivations", () => {
 		expect(article.content[0]).toEqual(expect.objectContaining({ tag: "h2", anchor: entry.id, text: "Why & How" }));
 	});
 
-	it("numbers each section by the position its entry takes in the table of contents", () => {
+	it("finds every entry of the table of contents in the body, at its anchor and its level", () => {
 		const [article] = create([
 			makeArticle({
 				content: [
@@ -413,9 +413,7 @@ describe("createArticles content derivations", () => {
 		]);
 
 		for (const entry of article.tableOfContents) {
-			expect(article.content).toContainEqual(
-				expect.objectContaining({ tag: `h${entry.level}`, anchor: entry.id, scope: entry.scope }),
-			);
+			expect(article.content).toContainEqual(expect.objectContaining({ tag: `h${entry.level}`, anchor: entry.id }));
 		}
 
 		expect(article.tableOfContents).toHaveLength(2);

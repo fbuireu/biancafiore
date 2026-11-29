@@ -6,13 +6,12 @@ interface Props {
 		tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 		anchor: string;
 		text: string;
-		scope?: string;
 	};
 }
 
-const { tag: Heading, anchor, text, scope } = Astro.props.node;
+const { tag: Heading, anchor, text } = Astro.props.node;
 ---
-<section style={scope && `--is: ${scope}`}>
+<section>
     <Heading id={anchor} class="article-heading flex align-baseline">
         <a href={`#${anchor}`}>{text}</a>
     </Heading>

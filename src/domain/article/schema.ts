@@ -41,7 +41,6 @@ export const articleSchema = articleSummarySchema.extend({
 				id: z.string(),
 				heading: z.string(),
 				level: z.number(),
-				scope: z.string(),
 			}),
 		)
 		.optional()

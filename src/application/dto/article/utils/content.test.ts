@@ -82,16 +82,15 @@ const markDefOf = (href: unknown): Record<string, unknown> => {
 };
 
 describe("prepareArticleContent headings", () => {
-	it("collects a heading's level, anchor id, authored text and the scope it stamps on the heading", () => {
+	it("collects a heading's level, anchor id and authored text, and stamps the same anchor on the heading", () => {
 		const { content, headings } = prepare([heading({ level: 3, value: "Tips & Tricks" })]);
 
-		expect(headings).toEqual([{ level: 3, id: "tips-tricks", text: "Tips & Tricks", scope: "--section-1" }]);
+		expect(headings).toEqual([{ level: 3, id: "tips-tricks", text: "Tips & Tricks" }]);
 		expect(content[0]).toMatchObject({
 			_type: "articleHeading",
 			tag: "h3",
 			anchor: "tips-tricks",
 			text: "Tips & Tricks",
-			scope: "--section-1",
 		});
 	});
 
@@ -110,17 +109,6 @@ describe("prepareArticleContent headings", () => {
 
 		expect(headings).toEqual([]);
 		expect(content[0]).toMatchObject({ _type: "articleHeading", tag: "h1", anchor: "title", text: "Title" });
-		expect(content[0]).not.toHaveProperty("scope");
-	});
-
-	it("numbers a section with the place its heading takes in the collected list", () => {
-		const { headings } = prepare([
-			heading({ level: 2, value: "One" }),
-			heading({ level: 1, value: "Skipped" }),
-			heading({ level: 3, value: "Two" }),
-		]);
-
-		expect(headings.map(({ scope }) => scope)).toEqual(["--section-1", "--section-2"]);
 	});
 
 	it("reads a heading's text across every span, whatever marks the editor put on them", () => {

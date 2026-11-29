@@ -28,10 +28,8 @@ html.page--article body {
 		var(--breakout-margin) [breakout-end]
 		1fr [article-end];
 	margin-block: 2rem 4rem;
-	timeline-scope: var(--scopes);
 
 	& > section {
-		view-timeline: var(--is);
 		margin-block-end: 0;
 	}
 

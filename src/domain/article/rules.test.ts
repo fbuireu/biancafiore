@@ -23,14 +23,12 @@ const articleStub = ({ slug, isFavorite, publishDateISO }: ArticleStubParams): A
 interface HeadingStubParams {
 	level: number;
 	text: string;
-	ordinal?: number;
 }
 
-const headingStub = ({ level, text, ordinal = 1 }: HeadingStubParams): ArticleHeading => ({
+const headingStub = ({ level, text }: HeadingStubParams): ArticleHeading => ({
 	level,
 	id: text.toLowerCase().replaceAll(" ", "-"),
 	text,
-	scope: `--section-${ordinal}`,
 });
 
 const words = (count: number): string => Array.from({ length: count }, () => "word").join(" ");
@@ -102,28 +100,16 @@ describe("generateTableOfContents", () => {
 	});
 
 	it("returns an empty table for an article with a single heading, which a table of contents would only repeat", () => {
-		expect(generateTableOfContents([headingStub({ level: 2, text: "Only", ordinal: 1 })])).toEqual([]);
+		expect(generateTableOfContents([headingStub({ level: 2, text: "Only" })])).toEqual([]);
 	});
 
 	it("carries the heading level untouched, so the stylesheet owns the indentation ramp", () => {
 		expect(
-			generateTableOfContents([
-				headingStub({ level: 2, text: "Intro", ordinal: 1 }),
-				headingStub({ level: 6, text: "Aside", ordinal: 2 }),
-			]),
+			generateTableOfContents([headingStub({ level: 2, text: "Intro" }), headingStub({ level: 6, text: "Aside" })]),
 		).toEqual([
-			{ id: "intro", heading: "Intro", level: 2, scope: "--section-1" },
-			{ id: "aside", heading: "Aside", level: 6, scope: "--section-2" },
+			{ id: "intro", heading: "Intro", level: 2 },
+			{ id: "aside", heading: "Aside", level: 6 },
 		]);
-	});
-
-	it("carries the scope the renderer minted rather than counting the list a second time", () => {
-		const items = generateTableOfContents([
-			headingStub({ level: 2, text: "First", ordinal: 3 }),
-			headingStub({ level: 3, text: "Second", ordinal: 7 }),
-		]);
-
-		expect(items.map(({ scope }) => scope)).toEqual(["--section-3", "--section-7"]);
 	});
 
 	it("keeps the headings in document order rather than sorting them by level", () => {
@@ -138,8 +124,8 @@ describe("generateTableOfContents", () => {
 
 	it("takes the anchor id the renderer wrote instead of deriving a second one from the text", () => {
 		const [entry] = generateTableOfContents([
-			{ level: 2, id: "the-renderers-anchor", text: "Tips & Tricks", scope: "--section-1" },
-			{ level: 2, id: "closing", text: "Closing", scope: "--section-2" },
+			{ level: 2, id: "the-renderers-anchor", text: "Tips & Tricks" },
+			{ level: 2, id: "closing", text: "Closing" },
 		]);
 
 		expect(entry.id).toBe("the-renderers-anchor");
@@ -148,8 +134,8 @@ describe("generateTableOfContents", () => {
 	it("carries the heading text as the author typed it, with no markup or entity left to undo", () => {
 		expect(
 			generateTableOfContents([
-				{ level: 2, id: "why-how", text: "Why & How", scope: "--section-1" },
-				{ level: 2, id: "using-script-tags", text: "Using <script> Tags", scope: "--section-2" },
+				{ level: 2, id: "why-how", text: "Why & How" },
+				{ level: 2, id: "using-script-tags", text: "Using <script> Tags" },
 			]).map(({ heading }) => heading),
 		).toEqual(["Why & How", "Using <script> Tags"]);
 	});

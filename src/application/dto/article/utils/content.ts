@@ -91,8 +91,6 @@ const codeSchema = z.looseObject({ _type: z.literal("code"), code: z.string().mi
 
 const embedSchema = z.looseObject({ _type: z.literal("embed"), url: z.string().min(1) });
 
-const sectionScope = (ordinal: number): string => `--section-${ordinal}`;
-
 function createAnchors(): (text: string) => string {
 	const taken = new Set<string>();
 
@@ -216,15 +214,11 @@ export function prepareArticleContent(rawArticle: AnyRawArticle): PreparedArticl
 		const id = anchor(text);
 		const heading = { _type: HEADING_TYPE, _key: node._key, tag: node.style, anchor: id, text };
 
-		if (!isTableOfContentsHeading(level)) {
-			return [heading];
+		if (isTableOfContentsHeading(level)) {
+			headings.push({ level, id, text });
 		}
 
-		const scope = sectionScope(headings.length + 1);
-
-		headings.push({ level, id, text, scope });
-
-		return [{ ...heading, scope }];
+		return [heading];
 	});
 
 	return { content, headings };

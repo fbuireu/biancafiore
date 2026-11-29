@@ -95,6 +95,7 @@
 
 .table-of-contents__list {
 	gap: 0.25rem 0;
+	scroll-target-group: auto;
 
 	@container article-page (width <= 960px) {
 		justify-content: flex-start;
@@ -136,23 +137,12 @@
 	--marker-duration: 0.6s;
 	align-items: center;
 	color: var(--muted);
-	container-name: toc-entry;
 	display: flex;
 	gap: 0.6rem;
 	max-width: 100%;
 	position: relative;
 	transition: color var(--marker-duration) ease;
 	z-index: 1;
-
-	@media (prefers-reduced-motion: no-preference) {
-		@supports (animation-timeline: view()) {
-			animation:
-				toc-reached forwards,
-				toc-left forwards;
-			animation-range: entry calc(100cqh - var(--header-extent) - 1rem);
-			animation-timeline: var(--for), var(--until);
-		}
-	}
 
 	&:hover,
 	&:focus-visible {
@@ -180,42 +170,14 @@
 	white-space: nowrap;
 }
 
-@container toc-entry style(--toc-reached: 1) and (not style(--toc-left: 1)) {
-	.table-of-contents__item__marker {
-		color: var(--ink);
-		scale: 1 1;
-	}
-
-	.table-of-contents__item__label {
-		color: var(--ink);
-		translate: 0 0;
-	}
+.table-of-contents__item__link:target-current .table-of-contents__item__marker {
+	color: var(--ink);
+	scale: 1 1;
 }
 
-@property --toc-reached {
-	syntax: "<number>";
-	inherits: false;
-	initial-value: 0;
-}
-
-@property --toc-left {
-	syntax: "<number>";
-	inherits: false;
-	initial-value: 0;
-}
-
-@keyframes toc-reached {
-	from,
-	to {
-		--toc-reached: 1;
-	}
-}
-
-@keyframes toc-left {
-	from,
-	to {
-		--toc-left: 1;
-	}
+.table-of-contents__item__link:target-current .table-of-contents__item__label {
+	color: var(--ink);
+	translate: 0 0;
 }
 
 @keyframes fade-in {
