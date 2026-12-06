@@ -1,3 +1,10 @@
+## [1.30.1](https://github.com/fbuireu/biancafiore/compare/v1.30.0...v1.30.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** update emdash and wrangler and refresh the lockfile past their security advisories ([#1249](https://github.com/fbuireu/biancafiore/issues/1249)) ([350ba57](https://github.com/fbuireu/biancafiore/commit/350ba57e9e7db37a31629ac87c607bc489855e63)), closes [hi#severity](https://github.com/hi/issues/severity) [#123](https://github.com/fbuireu/biancafiore/issues/123)
+
 # [1.30.0](https://github.com/fbuireu/biancafiore/compare/v1.29.22...v1.30.0) (2026-11-22)
 
 
