@@ -136,7 +136,7 @@ const EMDASH_IMAGE_ENDPOINT = "node_modules/@emdash-cms/cloudflare/dist/image-en
 const EMDASH_WRAPS_THE_TRANSFORM_ENDPOINT =
 	/"@astrojs\/cloudflare\/image-transform-endpoint"[\s\S]*?opts\.isCloudflare \? "@emdash-cms\/cloudflare\/image-endpoint"/;
 const EMDASH_READS_MEDIA_FROM_STORAGE =
-	/matchInternalMediaKey\(url\.searchParams\.get\("href"\)\)[\s\S]*?storage\.download\(key\)[\s\S]*?images\.input\(source\.body\)/;
+	/const href = url\.searchParams\.get\("href"\);\s*const key = matchInternalMediaKey\(href\);[\s\S]*?storage\.download\(key\)[\s\S]*?images\.input\(source\.body\)/;
 const CMS_LAYER_IMPORT = /import\s*\{[^}]*\bCmsClient\b[^}]*\}\s*from\s*"\.\/client"/;
 const LOADER_FETCH_ENTRIES = /await fetchEntries</;
 const CHROME_FETCH = /await fetch(?:SiteSettings\(\)|Menu\(name\))/;
@@ -548,7 +548,8 @@ const QUOTED_ROUTE = /^\t"(\/[^"]*)",$/gm;
 const ROUTES_NEVER_STORED = ["src/pages/contact.astro", "src/pages/500.astro", "src/pages/404.astro"];
 const EMDASH_REDIRECT_MIDDLEWARE = "node_modules/emdash/dist/astro/middleware/redirect.mjs";
 const ADAPTER_RESPONSE_HEADERS = "node_modules/@astrojs/cloudflare/dist/utils/response.js";
-const NOT_FOUND_OUT_OF_ROUTE_CACHE = /if \(response\.status === 404\) context\.cache\?\.set\(false\);/;
+const NOT_FOUND_KEPT_A_MINUTE =
+	/response\.status === 404 && routeCacheStores\(routeCache\)\) routeCache\?\.set\(\{\s*maxAge: Math\.min\(routeCache\.options\.maxAge \?\? 60, 60\),\s*swr: 0\s*\}\)/;
 const NO_STORE_WITHOUT_A_RULE =
 	/needsNoStoreDefault = cacheProviderEnabled && !response\.headers\.has\("Cloudflare-CDN-Cache-Control"\)[\s\S]*?\.set\("Cloudflare-CDN-Cache-Control", "no-store"\)/;
 const CACHE_TAG_LIST = /CONTENT_CACHE_TAGS = \[([^\]]+)\]/;
@@ -3610,17 +3611,19 @@ describe("conventions", () => {
 		).toEqual([]);
 	});
 
-	it("stores no 404 and no response without a rule, so no rule names /404 and the routes table says no-store", () => {
+	it("stores no response without a rule and keeps a content route's 404 a minute, so no rule names /404 and the routes table says so", () => {
 		const cache = read("src/const/contentCache.ts");
 		const cachedRoutes = [...cache.matchAll(QUOTED_ROUTE)].map(([, route]) => route);
 		const lifecycle = read("docs/wiki/Request-Lifecycle.md");
 
 		expect(cachedRoutes.length).toBeGreaterThan(0);
 		expect(cachedRoutes).not.toContain("/404");
-		expect(read(EMDASH_REDIRECT_MIDDLEWARE)).toMatch(NOT_FOUND_OUT_OF_ROUTE_CACHE);
+		expect(read(EMDASH_REDIRECT_MIDDLEWARE)).toMatch(NOT_FOUND_KEPT_A_MINUTE);
 		expect(read(ADAPTER_RESPONSE_HEADERS)).toMatch(NO_STORE_WITHOUT_A_RULE);
-		expect(lifecycle).toContain("| `/404` | on request, for every unknown path | none: `no-store`, like every 404 |");
-		expect(AGENTS_MD).toContain("No 404 is stored either, which is why `404` is not one of those routes");
+		expect(lifecycle).toContain(
+			"| `/404` | on request, for every unknown path | none: `no-store`; an unknown slug's 404 is kept a minute |",
+		);
+		expect(AGENTS_MD).toContain("The 404 of an unknown Article or Tag slug is rendered on a content route");
 	});
 
 	it("stores each resized image for a content page's lifetime and under no tag, since EmDash's replace keeps the key and purges nothing, and stores a 200 alone", () => {
