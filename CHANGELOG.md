@@ -1,3 +1,11 @@
+## [1.30.2](https://github.com/fbuireu/biancafiore/compare/v1.30.1...v1.30.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** update dependency react-email to v6.11.20 ([#1256](https://github.com/fbuireu/biancafiore/issues/1256)) ([e727656](https://github.com/fbuireu/biancafiore/commit/e727656b652cf9fdb8f9e00650844d70c1955064))
+* **deps:** update emdash to v1.7.1 ([#1257](https://github.com/fbuireu/biancafiore/issues/1257)) ([dfb1f37](https://github.com/fbuireu/biancafiore/commit/dfb1f37ca3b8e61c5ab9a90f76d41e277dab5104))
+
 ## [1.30.1](https://github.com/fbuireu/biancafiore/compare/v1.30.0...v1.30.1) (2026-12-06)
 
 
