@@ -122,7 +122,7 @@
 		"husky": "9.1.7",
 		"lightningcss": "1.33.0",
 		"lint-staged": "17.6.2",
-		"msw": "3.0.5",
+		"msw": "3.0.10",
 		"oxc-transform-react": "0.158.0",
 		"semantic-release": "25.0.9",
 		"typescript": "6.0.3",
