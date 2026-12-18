@@ -1,3 +1,10 @@
+# [1.31.0](https://github.com/fbuireu/biancafiore/compare/v1.30.2...v1.31.0) (2026-12-18)
+
+
+### Features
+
+* lay the page out above the on-screen keyboard ([5e1fc6a](https://github.com/fbuireu/biancafiore/commit/5e1fc6ab3646b937dadcbf93e03b568147eb2a93))
+
 ## [1.30.2](https://github.com/fbuireu/biancafiore/compare/v1.30.1...v1.30.2) (2026-12-15)
 
 
