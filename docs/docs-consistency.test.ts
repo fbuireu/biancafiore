@@ -2765,8 +2765,10 @@ describe("styles guide: derived constants and source order", () => {
 		expect(literals).toEqual([]);
 	});
 
-	it("opts into viewport-fit=cover in the one viewport meta, and reads the safe-area insets in variables.css alone", () => {
-		expect(guide).toContain("`width=device-width,initial-scale=1,viewport-fit=cover`");
+	it("opts into viewport-fit=cover and interactive-widget=resizes-content in the one viewport meta, and reads the safe-area insets in variables.css alone", () => {
+		expect(guide).toContain(
+			"`width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content`",
+		);
 
 		const sources = walk("src").filter((file) => SOURCE_FILE.test(file));
 		const metas = sources.flatMap((file) =>
@@ -2781,7 +2783,7 @@ describe("styles guide: derived constants and source order", () => {
 		expect(metas).toEqual([
 			{
 				file: "src/ui/modules/core/components/seo/Seo.astro",
-				content: "width=device-width,initial-scale=1,viewport-fit=cover",
+				content: "width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content",
 			},
 		]);
 		expect(reads).toEqual([]);
