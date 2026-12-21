@@ -130,7 +130,8 @@ lints what you type locally, and [`commit-message.yml`](./workflows/commit-messa
 request title whenever the pull request is opened, edited, reopened or pushed to, because that title is what
 semantic-release parses. Title the pull request the way you would title a commit.
 
-Do **not** add a `Co-Authored-By` trailer for an AI assistant to a commit or a pull request.
+Leave AI assistants out of the attribution of a commit or a pull request: no `Co-Authored-By` or `Claude-Session`
+trailer, and no "Generated with Claude Code" line in the description, which the squash merge copies into `main`.
 
 ## The docs are part of the change
 

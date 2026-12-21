@@ -112,7 +112,7 @@ Path aliases ([`tsconfig.json`](./tsconfig.json)): `@const/* @infrastructure/* @
 - **No comments** in hand-written source, doc comments included, bar the tool directives `biome-ignore`, `@ts-expect-error` and `/// <reference`. The reason for a line goes in the commit message, the pull request, an ADR or [CODING_STANDARDS.md](./CODING_STANDARDS.md).
 - `pnpm test:docs` fails on a breach of any of the three.
 - Biome: 120 line width, `public/**` and `CHANGELOG.md` excluded, organizeImports on, and Markdown and YAML formatted like the code (`pre-commit` formats them too). `CHANGELOG.md` is out because semantic-release writes it in a release commit no check runs on, so a formatted copy would go stale on the next release. The docs test reads a Markdown table with the padding Biome aligns its columns with removed, so how wide a column is cannot fail it. `noConsole` is an error everywhere but the log transport, `@infrastructure/logging/logger.ts`, `useConsistentTypeDefinitions` holds every object shape to an `interface`, and `useAtIndex` every read from an array's end to `.at()`; none is part of Biome's recommended preset, so deleting an entry turns its rule off rather than tightening it.
-- **Conventional commits** (commitlint + husky). semantic-release owns versioning. Do NOT add a Co-Authored-By / Claude trailer to commits or PRs.
+- **Conventional commits** (commitlint + husky). semantic-release owns versioning. Commits and pull requests carry the author's name alone: no `Co-Authored-By` or `Claude-Session` trailer, and no "Generated with Claude Code" line in a pull request body, which the squash merge copies into `main`.
 
 ## Maintenance contract
 
