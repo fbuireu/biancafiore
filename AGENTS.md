@@ -65,7 +65,7 @@ pnpm db:studio
 - `pnpm test:docs` fails on a breach of any of the three.
 - Imports point inward at `domain/`. An import that leaves its layer or feature uses the alias from `tsconfig.json`, and one that stays inside is relative. `src/live.config.ts` is the only importer of `@application`, so a page reads content through live collections, never through a loader.
 - Biome leaves out `CHANGELOG.md`, because semantic-release writes it in a release commit that no check runs on. `noConsole` is an error everywhere but `@infrastructure/logging/logger.ts`, and it, `useConsistentTypeDefinitions` and `useAtIndex` are outside Biome's recommended preset, so deleting one turns the rule off.
-- Conventional commits (commitlint + husky), and semantic-release owns versioning. Commits and pull requests carry the author's name alone: no `Co-Authored-By` or `Claude-Session` trailer, and no "Generated with Claude Code" line, which the squash merge would copy into `main`.
+- Conventional commits (commitlint + husky), and semantic-release owns versioning. Commits and pull requests carry the author's name alone: no `Co-Authored-By` or `Claude-Session` trailer, and no "Generated with Claude Code" line, which the squash merge would copy into `main`. commitlint's `no-ai-attribution` rule refuses such a commit message in `commit-msg`; nothing checks a pull request body.
 
 ## Maintenance contract
 
