@@ -4,7 +4,7 @@ Date: 2026-07-26
 
 ## Status
 
-Accepted.
+Accepted. Amended 2026-12-21: the guides now hold only what the code cannot show, so the folder tree, the route list, the alias list, the client and stylesheet-layer tables and most censuses left them, and the assertions that read those claims left with them; every claim that remains is still asserted.
 
 ## Context
 
@@ -20,9 +20,9 @@ None of these were noticed by review, because a document that reads plausibly is
 
 ## Decision
 
-[`docs/docs-consistency.test.ts`](../docs-consistency.test.ts) reads the guides as data and asserts every mechanically checkable claim against the repository: package scripts, path aliases and the folders they map to, the folder tree, the route list, [`.env.example`](../../.env.example) against the `env.schema` in [`astro.config.ts`](../../astro.config.ts), every path and relative link cited in any document, ADR numbering, template and references, the infrastructure client table, the stylesheet layer table, the domain concepts against the glossary, and the invariants stated in Gotchas. It runs with `pnpm test:ut`, so it runs in CI on every pull request.
+[`docs/docs-consistency.test.ts`](../docs-consistency.test.ts) reads the guides as data and asserts every mechanically checkable claim against the repository: package scripts, [`.env.example`](../../.env.example) against the `env.schema` in [`astro.config.ts`](../../astro.config.ts), every path and relative link cited in any document, ADR numbering, template and references, the domain concepts against the glossary, and the invariants stated in Gotchas. It runs with `pnpm test:ut`, so it runs in CI on every pull request.
 
-A later pass extended it past references into the behavioural rules the nested guides state, which is where the second audit found its errors: that secrets are read lazily inside a layer and `astro:env/server` is never a module import, that irrecoverable misconfiguration is `Effect.die`, that every tagged error is declared in [`errors.ts`](../../src/infrastructure/errors.ts) and no tag becomes an HTTP status outside `contactErrorResponse`, that the domain imports nothing the guide does not name, that DTOs may build an image URL but never fetch one, that every loader bails without credentials and batches unbounded, and that the reveal modifiers stay below the class they beat only by source order. Constants a guide quotes (the reCAPTCHA threshold, the type-scale ratio, the container axes) are derived from the source and matched against the sentence, so the assertion fails both when the constant changes and when the sentence is deleted. Each of these was verified by mutation: break the code, watch that specific assertion go red, revert.
+A later pass extended it past references into the behavioural rules the guides and [`CODING_STANDARDS.md`](../../CODING_STANDARDS.md) state, which is where the second audit found its errors: that secrets are read lazily inside a layer and `astro:env/server` is never a module import, that irrecoverable misconfiguration is `Effect.die`, that every tagged error is declared in [`errors.ts`](../../src/infrastructure/errors.ts) and no tag becomes an HTTP status outside `contactErrorResponse`, that the domain imports nothing outward, that DTOs may build an image URL but never fetch one, that every loader bails without credentials and batches unbounded, and that the reveal modifiers stay below the class they beat only by source order. Constants a guide quotes (the number of hydration roots, for one) are derived from the source and matched against the sentence, so the assertion fails both when the constant changes and when the sentence is deleted. Each of these was verified by mutation: break the code, watch that specific assertion go red, revert.
 
 [`CODING_STANDARDS.md`](../../CODING_STANDARDS.md) is one of the documents it reads, and the rules that file lists under _Tooling already enforces_ are assertions here on the code itself (no comments, parameter objects, imports, colours), so a review spends its attention on the rules no check can hold.
 

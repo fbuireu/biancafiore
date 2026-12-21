@@ -5,7 +5,7 @@ Cloudflare Workers with content authored in EmDash, the CMS the same Worker host
 **code lives here, content does not**. Read this before your first pull request; it will save you a rejected
 commit.
 
-If you want the shape of the codebase, that is [AGENTS.md](../AGENTS.md) and the nested guides it links. If
+If you want what the code cannot tell you, that is [AGENTS.md](../AGENTS.md) and the guide in each folder. If
 you want how code here is written, and what a review holds a diff to, that is
 [CODING_STANDARDS.md](../CODING_STANDARDS.md). If you want the vocabulary, that is [GLOSSARY.md](../GLOSSARY.md).
 If you want the _why_, that is [docs/adr/](../docs/adr/).

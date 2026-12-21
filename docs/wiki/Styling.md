@@ -30,7 +30,7 @@ The token families are derived rather than listed.
 | **Spacing**    | A ramp of viewport clamps                                                                                                                                       |
 | **Layout**     | Named measures, which are widths and never query conditions: a container query cannot read a custom property in its condition                                   |
 
-The type ladder is viewport-driven, so type that must scale with its **container** opts out with a container-relative clamp instead. That is sanctioned, and the components doing it are a census in the styles guide: reaching for one in a further component means adding it to that list. The docs test pins those lists, so a new exception cannot appear quietly.
+The type ladder is viewport-driven, so type that must scale with its **container** opts out with a container-relative clamp instead.
 
 ---
 
@@ -51,7 +51,7 @@ The page asks the browser to draw edge to edge on a phone or tablet with a notch
 - **An element that already keeps a distance from an edge** takes the larger of that distance and the inset: the scroll-to-top button, the skip link, the cookie banner and a section's horizontal padding.
 - **An element flush with an edge** keeps its position and pads its content by the inset, so its background still reaches the edge. The sticky header grows by the top inset, the full-screen menu pads its panel, the footer pads its bottom, and the measure every full-bleed band wraps its content in pads its sides, so a band's background runs under a landscape notch and its text does not.
 
-The styles guide has the tokens, the rule for a component that keeps its own gutter, and what the docs test holds.
+The styles guide has the rule for a component that keeps its own gutter.
 
 ---
 
@@ -63,4 +63,4 @@ BEM, recorded in [ADR 0014](https://github.com/fbuireu/biancafiore/blob/main/doc
 
 ## Where the rules are
 
-How styles are written, from BEM blocks to tokens and reveal animations, is in [`CODING_STANDARDS.md`](https://github.com/fbuireu/biancafiore/blob/main/CODING_STANDARDS.md), and the layer order, the token censuses and the gotchas are in the styles guide beside the stylesheets.
+How styles are written, from BEM blocks to tokens and reveal animations, is in [`CODING_STANDARDS.md`](https://github.com/fbuireu/biancafiore/blob/main/CODING_STANDARDS.md), and the gotchas are in the styles guide beside the stylesheets.

@@ -77,17 +77,12 @@ const LEADING_SLASH = /^\//;
 const TRAILING_SLASH = /\/$/;
 const BACKTICKED_NAME = /`\.?([\w-]+)`/g;
 const DOCUMENTED_SCRIPT = /^pnpm\s+([a-z0-9:._-]+)/;
-const DOCUMENTED_ALIAS = /@([a-z]+)\/\*(?:\s*\(→\s*([^)]+)\))?/g;
-const DOCUMENTED_ROUTES_COMMENT = /pages\/\s*#\s*routes \(([^)]+)\)/;
-const NESTED_GUIDE_LINK = /\]\(\.\/(src\/[\w/-]*AGENTS\.md)\)/g;
 const RELATIVE_MARKDOWN_LINK = /\]\(([^)#][^)]*)\)/g;
 const ABSOLUTE_URL = /^[a-z]+:/;
-const DOCUMENTED_LINE_WIDTH = /Biome: (\d+) line width/;
 const SOURCE_FILE = /\.(ts|tsx|astro)$/;
 const TYPESCRIPT_FILE = /\.(ts|tsx)$/;
 const CO_LOCATED_TEST_FILE = /\.test\.(ts|tsx)$/;
 const ROUTE_FILE = /\.(astro|ts)$/;
-const FILE_EXTENSION = /\.\w+$/;
 const PATH_WITH_LINE_NUMBER = /\.(ts|tsx|astro|css):\d+/;
 const NOT_A_BARE_PATH = /[<>*…(),\s]/;
 const ENV_SCHEMA_FIELD = /(\w+): envField\./g;
@@ -100,7 +95,6 @@ const ADR_PATH_REFERENCE = /docs\/adr\/(\d{4})-/g;
 const ADR_FILENAME = /^docs\/adr\/\d{4}(-[a-z\d]+)+\.md$/;
 const ADR_STATUS = /\n## Status\n\n(\w+)/;
 const ADR_DATE = /\nDate: \d{4}-\d{2}-\d{2}\n/;
-const CLIENT_TABLE_ROW = /^\| `(\w+)` \| `([\w.]+)` \| \[?`([\w/.]+)`(?:\]\([^)]+\))? \|$/gm;
 const TAGGED_ERROR_DECLARATION = /export class (\w+) extends Data\.TaggedError/g;
 const MODULE_LEVEL_ENV_IMPORT = /^\s*import\s[^\n]*"astro:env\/server"/m;
 const RECAPTCHA_SCORE_DECLARATION = /const RECAPTCHA_MINIMUM_SCORE = ([\d.]+);/;
@@ -115,9 +109,7 @@ const ASTRO_MODULE_IMPORT = /from "astro:/;
 const DOCUMENTED_CATCH_ALL_STATUS = /collapses into one generic `([A-Z_]+)` message/;
 const IMPORT_SOURCE = /from "([^"]+)"/g;
 const OUTWARD_IMPORT = /^@(application|infrastructure|modules)\//;
-const SHARED_UTILS_IMPORT = /import\s*\{([^}]+)\}\s*from\s*"@shared\/utils\/[^"]+"/g;
 const IMPURE_DOMAIN_CODE = /from "effect"|fetch\(|process\.env|astro:env/;
-const DOMAIN_RULES_CENSUS = /`rules\.ts` exists for ([^;\n]+?) and no one else/;
 const IMPURE_DTO_CODE = /astro:env|from "effect"|fetchEntries|listEntries|getImagePlaceholder/;
 const ASYNC_DTO_MAPPER = /export\s+(?:const|async\s+function)\s+create\w+/;
 const DTO_INFRASTRUCTURE_IMPORT = /from "(@infrastructure\/[^"]+)"/g;
@@ -148,25 +140,16 @@ const DOMAIN_SCHEMA_BINDING = /schema:\s*\w+Schema,/;
 const DOMAIN_IMPORT = /from "@domain\//;
 const ASTRO_SITE_READ = /Astro\.site/;
 const ASTRO_URL_ORIGIN_READ = /Astro\.url\.(?:href|origin)|origin: originPath/;
-const TYPE_SCALE_RATIO = /--ratio:\s*([\d.]+);/;
-const EDITORIAL_UTILITY_DECLARATION = /^\t\.(editorial-[a-z-]+)[^{\n]*\{/gm;
-const EDITORIAL_UTILITY_CITATION = /`\.(editorial-[a-z-]+)`/g;
 const GLOBAL_UTILITY_DECLARATION = /^\t\.([a-z][a-z-]*)[^{\n]*\{/gm;
-const GLOBAL_UTILITY_CENSUS = /^- \*\*`global\.css` utilities\.\*\* (.+)$/m;
-const CLASS_CITATION = /`\.([a-z][a-z-]*)`/g;
 const GRID_MEASURE_ROOT_DECLARATION = /^\t\t(--grid-[a-z-]+):/gm;
 const GRID_MEASURE_PROPERTY_DECLARATION = /^@property (--grid-[a-z-]+)/gm;
 const GRID_MEASURE_USE = /var\((--grid-[a-z-]+)\)/g;
 const MODULE_FONT_SIZE = /font-size:\s*([^;}\n]+)/g;
-const CONTAINER_SCALED_CENSUS = /under `@modules` the components taking it are ([^.]+)\./;
 const UNLADDERED_FONT_SIZE_CENSUS = /neither on the ladder nor container-scaled, and they sit in ([^(\n]+)\(/;
 const UNLADDERED_FONT_SIZE_PARENTHETICAL =
 	/neither on the ladder nor container-scaled, and they sit in [^(\n]+\(([^)]*)\)/;
 const BACKTICKED_LENGTH = /`(\d[\d.]*[a-z%]+)`/g;
 const SECTION_TITLE_CENSUS = /a visual change to every component still on it, and those are ([^(\n]+)\(/;
-const EDITORIAL_SECTION_TITLE_CONTAINER_CLAMP = /\.editorial-section-title \{[^}]*font-size:[^;]*cqi/;
-const SEMANTIC_TOKEN_DECLARATION = /^\s+(--[a-z-]+): light-dark\(/gm;
-const SEMANTIC_TOKEN_CENSUS = /they are exactly ([^.\n]+)\./;
 const GRID_TOKEN_IN_QUERY = /@(?:container|media)[^{]*var\(--grid-/;
 const REVEAL_MODIFIER_DECLARATION = /\.reveal--[a-z-]+[^{\n]*\{/g;
 const CSS_COMMENT = /\/\*[\s\S]*?\*\//g;
@@ -239,15 +222,8 @@ const SITE_ORIGIN_READ = /\bSITE_URL\b/;
 const PAGES_ROUTES_BLOCK = /PAGES_ROUTES = \{([\s\S]*?)\n\} as const;/;
 const PAGES_ROUTES_KEY = /^\t"?([\w-]+)"?:/gm;
 const LAYER_ORDER_DECLARATION = /^@layer [^;{]+,[^;{]+;/m;
-const LAYER_TABLE_ROW = /^\| ([^|]+) \| `([\w.-]+)`[^|]*\|$/gm;
-const STYLESHEET_CITATION = /`([\w/.-]+)`/g;
-const LAYER_STATEMENT = /^@layer .+;$/;
-const INVERTED_SECTION_CENSUS = /the components that do are ([^.]+)\./;
 const INVERTED_SECTION_MIX = "inverted-color-scheme";
 const INVERTED_SECTION_MARKUP = /class="([^"]*inverted-color-scheme[^"]*)"/g;
-const MODIFIER_BLOCK_DECLARATION = /^\t\.([a-z-]+)[^{\n]*\{/gm;
-const MIXED_UTILITY_TABLE_ROW = /^\| `([a-z][a-z-]*)` \| [^|]+ \|$/gm;
-const MIXED_UTILITY_BULLET = /^(?:\t| {2,})- `([a-z][a-z-]*)`: /gm;
 const STANDALONE_MODIFIER_CLASS = /\.--[\w-]+/g;
 const SMACSS_STATE_CLASS = /\.(?:is|has)-[\w-]+/g;
 const ANY_CLASS_TOKEN = /\.(-{0,2}[a-zA-Z_][\w-]*)/g;
@@ -292,7 +268,6 @@ const LEAKED_INFRASTRUCTURE_IMPORT = /@infrastructure\/|from "emdash"/;
 const DEREFERENCING_MODULE = "src/ui/modules/core/utils/entries.ts";
 const LIVE_READ_CALL = /\bgetLive(?:Entry|Collection)\(/;
 const EFFECT_IMPORT = /from "effect"/;
-const CITED_CONTAINER_QUERY = /@container ([a-z-]+) \(width <= \d+px\)/;
 const PLACEHOLDER_MODULE = "src/infrastructure/images/imagePlaceholder/imagePlaceholder.ts";
 const PLACEHOLDER_FETCH = /\bfetch\(|getImagePlaceholders|withImagePlaceholders/;
 const BUNDLED_SCRIPT = /^\s*<script\s*>/im;
@@ -318,7 +293,6 @@ const BETTER_STACK_CREDENTIAL = /BETTER_STACK_[A-Z_]*(?:TOKEN|SECRET|KEY|INGESTI
 const OBSERVABILITY_TABLES = ["observability", "observability.logs", "observability.traces"];
 const HTTPS_UPGRADE_DIRECTIVE = "upgrade-insecure-requests";
 const CHROME_POLICY = "src/ui/modules/core/utils/siteChrome.ts";
-const CHROME_ANSWER = /^\t(\w+): boolean;$/gm;
 const ASTRO_FENCE = "---\n";
 const ASTRO_FRONTMATTER = /^---\n([\s\S]*?)\n---/;
 const ASTRO_SCRIPT = /<script\b[^>]*>([\s\S]*?)<\/script[^>]*>/gi;
@@ -442,9 +416,6 @@ const directoriesIn = (relativeDirectory: string): string[] =>
 		.filter((entry) => entry.isDirectory() && !SKIPPED_DIRECTORIES.has(entry.name))
 		.map((entry) => entry.name)
 		.sort();
-
-const populatedDirectoriesIn = (relativeDirectory: string): string[] =>
-	directoriesIn(relativeDirectory).filter((name) => walk(`${relativeDirectory}/${name}`).length > 0);
 
 const isTracked = (relativePath: string): boolean =>
 	exists(relativePath) && (statSync(join(ROOT, relativePath)).isFile() || walk(relativePath).length > 0);
@@ -580,7 +551,6 @@ const VERSIONS_HEADING = "Versions";
 const QUOTED_VERSION = /\d+\.\d+/;
 const EXACT_VERSION = /^\d+\.\d+\.\d+$/;
 const REPINNED_RUNTIME = /^\s*(?:node-version|version|ruby-version|wranglerVersion):\s*["']?\d/m;
-const CITED_IDENTITY = /`(\w+)` → `(\w+)`/g;
 const SPREAD_AFTER_ID = /\{\s*id:[^}]*\.\.\./;
 const HYDRATION_DIRECTIVES_ALLOWED = new Set(["load"]);
 const NEWLINE = "\n";
@@ -590,7 +560,6 @@ const DEFAULTED_IN_THE_DTO_LAYER = (field: string): RegExp =>
 	new RegExp(
 		String.raw`\b(?:${field}\s*[:=]|return)\s*flagOf\(rawArticle\.data\.${field.replace(SNAKE_CASED, (letter) => `_${letter.toLowerCase()}`)}\)`,
 	);
-const CONTEXT_SERVICE_CLASS = /class\s+\w+\s+extends\s+Context\.Service</;
 const LAUNDERED_SECRET = /getSecret\([^)]*\)\s+as\s+string/;
 const NESTED_GUIDES = walk("src").filter((file) => file.endsWith("AGENTS.md"));
 const ADR_FILES = walk("docs").filter((file) => file.endsWith(".md") && file.startsWith("docs/adr/"));
@@ -911,95 +880,9 @@ describe("commands", () => {
 });
 
 describe("structure and aliases", () => {
-	const aliasLine = AGENTS_MD.split("\n").find((line) => line.startsWith("Path aliases")) ?? "";
-	const documentedAliases = [...aliasLine.matchAll(DOCUMENTED_ALIAS)].map(([, name, target]) => ({
-		alias: `@${name}/`,
-		target: target ?? `src/${name}`,
-	}));
-
-	const structureFence = fences(section({ markdown: AGENTS_MD, heading: "Structure & aliases" }))[0]?.body ?? "";
-
-	const treeEntries = (() => {
-		const stack: { indent: number; path: string }[] = [];
-		const entries: string[] = [];
-
-		for (const line of structureFence.split("\n")) {
-			if (!line.trim()) continue;
-
-			const indent = line.length - line.trimStart().length;
-			const names = line.trim().split("#")[0].trim().split(/\s+/);
-
-			while ((stack.at(-1)?.indent ?? -1) >= indent) stack.pop();
-
-			const parent = stack.at(-1)?.path ?? "";
-
-			for (const name of names) {
-				const bare = name.replace(TRAILING_SLASH, "");
-				const path = parent ? `${parent}/${bare}` : bare;
-
-				entries.push(path);
-
-				if (names.length === 1 && name.endsWith("/")) stack.push({ indent, path });
-			}
-		}
-
-		return entries;
-	})();
-
-	it("documents the aliases declared in tsconfig, and nothing else", () => {
-		expect(documentedAliases.map(({ alias }) => alias).sort()).toEqual(ALIAS_TARGETS.map(([alias]) => alias).sort());
-	});
-
-	it("documents each alias against the folder tsconfig maps it to", () => {
-		const targets = new Map(ALIAS_TARGETS);
-
-		for (const { alias, target } of documentedAliases) {
-			expect(`${alias} → ${targets.get(alias)?.replace(TRAILING_SLASH, "")}`).toBe(`${alias} → ${target}`);
-		}
-	});
-
 	it("maps every alias onto a folder that holds at least one tracked file", () => {
 		expect(ALIAS_TARGETS.length).toBeGreaterThan(0);
 		expect(ALIAS_TARGETS.filter(([, target]) => !isTracked(target.replace(TRAILING_SLASH, "")))).toEqual([]);
-	});
-
-	it("describes a folder tree that exists on disk", () => {
-		expect(treeEntries.length).toBeGreaterThan(0);
-		expect(treeEntries.filter((entry) => !isTracked(entry))).toEqual([]);
-	});
-
-	it("lists every populated folder under src and src/ui", () => {
-		const populated = [
-			...populatedDirectoriesIn("src").map((name) => `src/${name}`),
-			...populatedDirectoriesIn("src/ui").map((name) => `src/ui/${name}`),
-		];
-
-		expect(populated.length).toBeGreaterThan(0);
-		expect(populated.filter((directory) => !treeEntries.includes(directory))).toEqual([]);
-	});
-
-	it("lists every route under src/pages", () => {
-		const documentedRoutes = (structureFence.match(DOCUMENTED_ROUTES_COMMENT)?.[1] ?? "")
-			.split(",")
-			.map((route) => route.trim())
-			.map((route) => `src/pages/${FILE_EXTENSION.test(route) ? route : `${route}.astro`}`);
-
-		const actualRoutes = walk("src/pages").filter(
-			(file) => !file.split("/").pop()?.startsWith("_") && ROUTE_FILE.test(file),
-		);
-
-		expect(documentedRoutes.length).toBeGreaterThan(0);
-		expect(actualRoutes.length).toBeGreaterThan(0);
-		expect(documentedRoutes.filter((route) => !exists(route))).toEqual([]);
-		expect(actualRoutes.filter((route) => !documentedRoutes.includes(route))).toEqual([]);
-	});
-
-	it("links a nested guide for every AGENTS.md under src", () => {
-		const linked = [
-			...section({ markdown: AGENTS_MD, heading: "Structure & aliases" }).matchAll(NESTED_GUIDE_LINK),
-		].map(([, target]) => target);
-
-		expect([...new Set(linked)].sort()).toEqual(NESTED_GUIDES.sort());
 	});
 });
 
@@ -1537,13 +1420,6 @@ describe("domain vocabulary", () => {
 		expect(missing).toEqual([]);
 	});
 
-	it("names every domain concept in the domain guide", () => {
-		const guide = read("src/domain/AGENTS.md");
-		const named = (concept: string) => guide.includes(`\`${concept}\``) || guide.includes(`## ${concept}/`);
-
-		expect(concepts.filter((concept) => !named(concept))).toEqual([]);
-	});
-
 	it("maps every application DTO onto a domain concept", () => {
 		const dtos = directoriesIn("src/application/dto");
 
@@ -1563,37 +1439,7 @@ describe("domain vocabulary", () => {
 describe("infrastructure guide", () => {
 	const guide = read("src/infrastructure/AGENTS.md");
 
-	it("points each client tag at a file that declares it", () => {
-		const rows = [...guide.matchAll(CLIENT_TABLE_ROW)].map(([, tag, live, file]) => ({
-			tag,
-			live,
-			file,
-		}));
-
-		expect(rows.length).toBeGreaterThan(0);
-
-		for (const { tag, live, file } of rows) {
-			const source = read(`src/infrastructure/${file}`);
-
-			expect(`${file}: ${source.includes(`class ${tag} extends Context.Service<`)}`).toBe(`${file}: true`);
-			const built =
-				live === `${tag}.layer` &&
-				(source.includes("static readonly layer = Layer.effect") ||
-					source.includes("static readonly layer = Layer.sync"));
-
-			expect(`${file}: ${built}`).toBe(`${file}: true`);
-		}
-
-		const declared = SOURCE_FILES.filter((file) => CONTEXT_SERVICE_CLASS.test(read(file))).map((file) =>
-			file.replace("src/infrastructure/", ""),
-		);
-
-		expect(declared.toSorted()).toEqual(rows.map(({ file }) => file).toSorted());
-	});
-
-	it("keeps the two runtimes it describes, and only those two", () => {
-		expect(guide).toContain("ManagedRuntime");
-
+	it("keeps two runtimes, and only those two", () => {
 		const managed = SOURCE_FILES.filter((file) => read(file).includes("ManagedRuntime.make("));
 		const provided = SOURCE_FILES.filter((file) => read(file).includes("Effect.provide(ContactLayer)"));
 
@@ -1612,12 +1458,11 @@ describe("infrastructure guide", () => {
 		expect(entries).toContain("page.nextCursor");
 	});
 
-	it("reads references with the bounded concurrency it quotes", () => {
+	it("reads references with bounded concurrency", () => {
 		const entries = read("src/infrastructure/cms/entries.ts");
 		const inFlight = entries.match(REFERENCE_CONCURRENCY)?.[1];
 
 		expect(inFlight).toBeDefined();
-		expect(guide).toContain(`\`REFERENCE_READS_IN_FLIGHT\` (${inFlight})`);
 		expect(entries).toContain("{ concurrency: REFERENCE_READS_IN_FLIGHT }");
 	});
 
@@ -1647,61 +1492,6 @@ describe("infrastructure guide", () => {
 
 		expect(`${schema}${client}`).toContain("@libsql/client/web");
 		expect(`${schema}${client}`).toContain("drizzle-orm/libsql/web");
-	});
-});
-
-describe("styles guide", () => {
-	const guide = read("src/ui/styles/AGENTS.md");
-	const layerRows = [...guide.matchAll(LAYER_TABLE_ROW)].map(([, files, layer]) => ({
-		files: [...files.matchAll(STYLESHEET_CITATION)].map(([, file]) => file),
-		layer,
-	}));
-
-	const stylesheets = walk("src/ui/styles").filter((file) => file.endsWith(".css") && !file.endsWith("/index.css"));
-
-	it("declares the layer order the guide shows", () => {
-		const declaration =
-			fences(guide)
-				.find(({ language }) => language === "css")
-				?.body.trim() ?? "";
-
-		expect(declaration).toMatch(LAYER_STATEMENT);
-		expect(read("src/ui/styles/index.css")).toContain(declaration);
-	});
-
-	it("tabulates every stylesheet, in the layer it opens with", () => {
-		const tabulated = layerRows.flatMap(({ files, layer }) => files.map((file) => ({ file, layer })));
-
-		expect(tabulated.length).toBeGreaterThan(0);
-		expect(stylesheets.length).toBeGreaterThan(0);
-
-		for (const { file, layer } of tabulated) {
-			const match = stylesheets.filter((stylesheet) => stylesheet.endsWith(`/${file}`));
-
-			expect(`${file}: ${match.length}`).toBe(`${file}: 1`);
-
-			const opening = read(match[0]).trimStart().split("\n")[0];
-
-			expect(`${file}: ${opening.includes(`@layer ${layer}`) || opening.includes(`layer(${layer})`)}`).toBe(
-				`${file}: true`,
-			);
-		}
-
-		const untabulated = stylesheets.filter(
-			(stylesheet) => !tabulated.some(({ file }) => stylesheet.endsWith(`/${file}`)),
-		);
-
-		expect(untabulated).toEqual([]);
-	});
-});
-
-describe("modules guide", () => {
-	it("names every feature area under src/ui/modules", () => {
-		const guide = read("src/ui/modules/AGENTS.md");
-		const features = directoriesIn("src/ui/modules");
-
-		expect(features.length).toBeGreaterThan(0);
-		expect(features.filter((feature) => !guide.includes(`\`${feature}\``))).toEqual([]);
 	});
 });
 
@@ -1761,12 +1551,6 @@ describe("gotchas", () => {
 				"src/ui/modules/core/components/breadcrumbs/Breadcrumbs.astro",
 			].sort(),
 		);
-
-		const answers = [...read(CHROME_POLICY).matchAll(CHROME_ANSWER)].map(([, answer]) => answer);
-		const guide = read("src/ui/modules/AGENTS.md");
-
-		expect(answers.length).toBeGreaterThan(0);
-		expect(answers.filter((answer) => !guide.includes(`\`${answer}\``))).toEqual([]);
 	});
 
 	it("serves dist as assets from a Workers deploy bound to the documented domain", () => {
@@ -1857,20 +1641,15 @@ describe("observability", () => {
 	});
 
 	it("resolves the tag to the very object plain code imports, so the two cannot disagree", () => {
-		const guide = read("src/infrastructure/AGENTS.md");
-
-		expect(guide).toContain("the tag and the import cannot disagree");
 		expect(read(LOGGING_SERVICE)).toContain("Layer.sync(LoggerService, () => logger)");
 		expect(read("src/infrastructure/layers.ts")).toContain("LoggerService.layer");
 	});
 
 	it("carries LoggerService in R wherever a program logs, which is what the annotation turns into a signal", () => {
-		const guide = read("src/infrastructure/AGENTS.md");
 		const logging = SOURCE_FILES.filter(
 			(file) => file !== LOGGING_SERVICE && read(file).includes("yield* LoggerService"),
 		);
 
-		expect(guide).toContain("carries `LoggerService` in its `R`");
 		expect(logging.length).toBeGreaterThan(0);
 		expect(logging.filter((file) => !read(file).includes("LoggerService> {"))).toEqual([]);
 	});
@@ -1982,8 +1761,6 @@ describe("infrastructure guide: secrets, errors and clients", () => {
 	});
 
 	it("dies on irrecoverable misconfiguration rather than failing typed, in every layer that reads a secret", () => {
-		expect(guide).toContain("`Effect.die` (see `Database.layer`)");
-
 		const secretReaders = infrastructureFiles
 			.filter((file) => read(file).includes("Layer.effect("))
 			.filter((file) => read(file).includes("getSecret("));
@@ -1994,8 +1771,6 @@ describe("infrastructure guide: secrets, errors and clients", () => {
 	});
 
 	it("declares every tagged error in errors.ts, never beside a client", () => {
-		expect(guide).toContain("don't define errors next to the client");
-
 		const declared = [...read("src/infrastructure/errors.ts").matchAll(TAGGED_ERROR_DECLARATION)];
 
 		expect(declared.length).toBeGreaterThan(0);
@@ -2007,7 +1782,6 @@ describe("infrastructure guide: secrets, errors and clients", () => {
 	});
 
 	it("leaves the tag to HTTP mapping to the action, and to contactErrorResponse alone", () => {
-		expect(guide).toContain("(`contactErrorResponse`), never here");
 		expect(read("src/actions/errorResponse.ts")).toContain(
 			'export const contactErrorResponse = Effect.fn("contactErrorResponse")(',
 		);
@@ -2022,13 +1796,12 @@ describe("infrastructure guide: secrets, errors and clients", () => {
 		expect(drizzleImporters.filter((file) => !file.startsWith("src/infrastructure/db/"))).toEqual([]);
 	});
 
-	it("cites the reCAPTCHA score the guard actually enforces", () => {
+	it("compares the reCAPTCHA score with the constant the guard declares", () => {
 		const guards = read("src/infrastructure/utils/guards.ts");
 		const score = guards.match(RECAPTCHA_SCORE_DECLARATION)?.[1];
 
 		expect(score).toBeDefined();
 		expect(guards).toContain("< RECAPTCHA_MINIMUM_SCORE");
-		expect(guide).toContain(`\`RECAPTCHA_MINIMUM_SCORE\` (${score})`);
 	});
 });
 
@@ -2081,14 +1854,12 @@ describe("actions guide", () => {
 	it("builds ContactLayer inside the fold that maps a failure, so a layer that cannot be built is answered like any other failure", () => {
 		const provided = program.indexOf("Effect.provide(ContactLayer)");
 
-		expect(guide).toContain("`ContactLayer` is provided inside the fold, never around it.");
 		expect(provided).toBeGreaterThan(-1);
 		expect(provided).toBeLessThan(program.indexOf("Effect.matchCauseEffect("));
 	});
 });
 
 describe("domain guide: purity", () => {
-	const guide = read("src/domain/AGENTS.md");
 	const domainFiles = production(walk("src/domain").filter((file) => file.endsWith(".ts")));
 
 	const externalImports = [
@@ -2101,46 +1872,14 @@ describe("domain guide: purity", () => {
 		),
 	].sort();
 
-	it("imports nothing outward, and the guide names every module it does import", () => {
+	it("imports nothing outward", () => {
 		expect(externalImports.length).toBeGreaterThan(0);
 		expect(externalImports.filter((source) => OUTWARD_IMPORT.test(source))).toEqual([]);
-
-		const unnamed = externalImports.filter((source) => {
-			const documented = source.startsWith("@shared/") ? "@shared/utils/*" : source;
-
-			return !guide.includes(`\`${documented}\``);
-		});
-
-		expect(unnamed).toEqual([]);
-	});
-
-	it("names the shared helpers the domain actually reaches for", () => {
-		const helpers = [
-			...new Set(
-				domainFiles.flatMap((file) =>
-					[...read(file).matchAll(SHARED_UTILS_IMPORT)].flatMap(([, names]) =>
-						names.split(",").map((name) => name.trim()),
-					),
-				),
-			),
-		];
-
-		expect(helpers.length).toBeGreaterThan(0);
-		expect(helpers.filter((helper) => !guide.includes(`\`${helper}\``))).toEqual([]);
 	});
 
 	it("keeps rules synchronous: no Effect, no fetch, no env access", () => {
-		expect(guide).toContain("No Effect, no I/O, no env access");
 		expect(domainFiles.length).toBeGreaterThan(0);
 		expect(domainFiles.filter((file) => IMPURE_DOMAIN_CODE.test(read(file)))).toEqual([]);
-	});
-
-	it("names exactly the concepts that carry a rules.ts", () => {
-		const withRules = directoriesIn("src/domain").filter((concept) => exists(`src/domain/${concept}/rules.ts`));
-		const claimed = namesIn({ text: guide, pattern: DOMAIN_RULES_CENSUS });
-
-		expect(claimed.length).toBeGreaterThan(0);
-		expect(claimed.sort()).toEqual(withRules.sort());
 	});
 });
 
@@ -2164,8 +1903,6 @@ describe("application guide: the anti-corruption boundary", () => {
 	});
 
 	it("decodes the blur placeholder inside the image mapper, so nothing fetches after the DTO", () => {
-		expect(guide).toContain("Nothing here fetches after the DTO.");
-
 		expect(loaderSteps.length).toBeGreaterThan(loaders.length);
 		expect([...loaderSteps, PLACEHOLDER_MODULE].filter((file) => PLACEHOLDER_FETCH.test(read(file)))).toEqual([]);
 		expect(read("src/application/dto/shared/images.ts")).toContain("imagePlaceholder({");
@@ -2188,7 +1925,6 @@ describe("application guide: the anti-corruption boundary", () => {
 	it("turns a raw author into Byline fields in createAuthor alone, the one module the guide names", () => {
 		const definitions = dtoFiles.filter((file) => CREATE_AUTHOR_DEFINITION.test(read(file)));
 
-		expect(guide).toContain("`createAuthor` in [`dto/author/utils/author.ts`]");
 		expect(definitions).toEqual(["src/application/dto/author/utils/author.ts"]);
 		expect(dtoFiles.filter((file) => AUTHOR_FIELD_MAPPING.test(read(file)))).toEqual(definitions);
 		expect(dtoFiles.filter((file) => BYLINE_FIELD_READ.test(read(file)))).toEqual(definitions);
@@ -2204,7 +1940,6 @@ describe("application guide: the anti-corruption boundary", () => {
 	it("reads an Article's publish date in the one function that names the entry it refuses, beside the slug", () => {
 		const reader = "src/application/dto/article/utils/reference.ts";
 
-		expect(guide).toContain("`articlePublishDateISO`");
 		expect(read(reader)).toMatch(ARTICLE_PUBLISH_DATE_READER);
 		expect(dtoFiles).toContain(reader);
 		expect(dtoFiles.filter((file) => file !== reader && RAW_PUBLISH_DATE_READ.test(read(file)))).toEqual([]);
@@ -2213,10 +1948,6 @@ describe("application guide: the anti-corruption boundary", () => {
 	it("reads a raw Author's and Tag's name and slug, and an Article's Favorite flag, in one helper each, so every reader trims and defaults alike", () => {
 		const identities = ["src/application/dto/author/utils/author.ts", "src/application/dto/tag/utils/tag.ts"];
 		const reference = "src/application/dto/article/utils/reference.ts";
-
-		for (const helper of ["authorIdentity", "tagIdentity", "articleTagSlugs", "credits", "articleIsFavorite"]) {
-			expect(guide).toContain(`\`${helper}\``);
-		}
 
 		const readers = dtoFiles.filter((file) => AUTHOR_AND_TAG_READER.test(file));
 
@@ -2241,13 +1972,11 @@ describe("application guide: the anti-corruption boundary", () => {
 
 		expect(dtoFiles.filter((file) => AUTHORED_RELATED_ARTICLES.test(read(file)))).toEqual([decider]);
 		expect(cap).toBeDefined();
-		expect(guide).toContain(`\`INFERRED_RELATED_ARTICLES_LIMIT\` (${cap})`);
 		expect(source).toMatch(ARTICLE_SLUG_CALL);
 		expect(dtoFiles.filter((file) => TITLE_AS_IDENTITY.test(read(file)))).toEqual([]);
 	});
 
 	it("keeps every DTO mapper synchronous, as the guide states", () => {
-		expect(guide).toContain("Every `create` is synchronous");
 		expect(dtoFiles.filter((file) => ASYNC_DTO_MAPPER.test(read(file)))).toEqual([]);
 	});
 
@@ -2263,7 +1992,6 @@ describe("application guide: the anti-corruption boundary", () => {
 	});
 
 	it("receives asset urls as paths from the client, made absolute only by absoluteUrl where they are written out", () => {
-		expect(guide).toContain("An asset URL arrives relative, on this Worker's origin");
 		expect(read("src/domain/shared/image.ts")).toMatch(RELATIVE_IMAGE_URL_SCHEMA);
 		expect(read("src/infrastructure/cms/client.ts")).toMatch(MEDIA_RESOLUTION);
 		expect(read("src/ui/modules/core/components/seo/utils/pageSeo.ts")).toContain("absoluteUrl(image.url)");
@@ -2277,7 +2005,6 @@ describe("application guide: the anti-corruption boundary", () => {
 	});
 
 	it("hands Astro's image service each media path made absolute on SITE_URL, the origin the remote pattern authorizes, so EmDash's endpoint answers it", () => {
-		expect(guide).toContain("builds no rendering URL");
 		expect([BLUR_IMAGE, ARTICLE_IMAGE].filter((file) => !ABSOLUTE_MEDIA_SOURCE.test(read(file)))).toEqual([]);
 		expect(ASTRO_CONFIG).toMatch(MEDIA_REMOTE_PATTERN);
 		expect(read(EMDASH_INTEGRATION)).toMatch(EMDASH_WRAPS_THE_TRANSFORM_ENDPOINT);
@@ -2297,8 +2024,6 @@ describe("application guide: the anti-corruption boundary", () => {
 
 	it("fetches through fetchEntries, and binds a schema the domain exports as it is, never one it builds", () => {
 		expect(loaders.length).toBeGreaterThan(0);
-		expect(guide).toContain("`fetchEntries<[RawEntry, …]>(query, …)`");
-
 		const broken = loaders.filter((file) => {
 			const source = read(file);
 			const fetches =
@@ -2315,8 +2040,6 @@ describe("application guide: the anti-corruption boundary", () => {
 	});
 
 	it("leaves the batching and Effect itself to that one interface", () => {
-		expect(guide).toContain("no Effect, no `CmsClient`, no runtime; no page cursor either");
-
 		const entries = read("src/infrastructure/cms/entries.ts");
 
 		expect(entries).toContain('{ concurrency: "unbounded" }');
@@ -2324,8 +2047,7 @@ describe("application guide: the anti-corruption boundary", () => {
 		expect(loaderSteps.filter((file) => LOADER_REACHING_PAST_FETCH_ENTRIES.test(read(file)))).toEqual([]);
 	});
 
-	it("cites the id every loader assigns, and spreads before it rather than after", () => {
-		const step = guide.split(NEWLINE).find((line) => line.includes("key every entry with `identify`")) ?? "";
+	it("gives every loader an id, and spreads before it rather than after", () => {
 		const identities = loaders
 			.filter((file) => file !== SITE_LOADER)
 			.map((file) => {
@@ -2342,15 +2064,12 @@ describe("application guide: the anti-corruption boundary", () => {
 		const assigned = identities
 			.map(({ file, fields }) => `${file.split("/").at(-2)} → ${[...new Set(fields)].join(", ")}`)
 			.sort();
-		const cited = [...step.matchAll(CITED_IDENTITY)].map(([, collection, field]) => `${collection} → ${field}`).sort();
 
 		expect(assigned.length).toBeGreaterThan(0);
 		expect(identities.filter(({ fields }) => fields.length === 0).map(({ file }) => file)).toEqual([]);
-		expect(cited).toEqual(assigned);
 
 		expect(read("src/domain/site/types.ts")).toContain('export const SITE_SETTINGS_ID = "settings";');
 		expect(read(SITE_LOADER)).toContain("identify: () => SITE_SETTINGS_ID");
-		expect(step).toContain("`site` holds one entry, keyed `settings`");
 		expect(read(COLLECTION_FACTORY)).toContain("({ id: identify(data), data })");
 		expect([...loaders, COLLECTION_FACTORY].filter((file) => SPREAD_AFTER_ID.test(read(file)))).toEqual([]);
 	});
@@ -2358,38 +2077,6 @@ describe("application guide: the anti-corruption boundary", () => {
 
 describe("styles guide: derived constants and source order", () => {
 	const guide = read("src/ui/styles/AGENTS.md");
-
-	it("cites the type-scale ratio the tokens are built from", () => {
-		const ratio = read("src/ui/styles/global/variables.css").match(TYPE_SCALE_RATIO)?.[1];
-
-		expect(ratio).toBeDefined();
-		expect(guide).toContain(`\`--ratio: ${ratio}\``);
-	});
-
-	it("lists every editorial utility global.css declares, and no others", () => {
-		const declared = [
-			...new Set(
-				[...read("src/ui/styles/global/global.css").matchAll(EDITORIAL_UTILITY_DECLARATION)].map(([, name]) => name),
-			),
-		].sort();
-		const listed = [...new Set([...guide.matchAll(EDITORIAL_UTILITY_CITATION)].map(([, name]) => name))].sort();
-
-		expect(declared.length).toBeGreaterThan(0);
-		expect(listed).toEqual(declared);
-	});
-
-	it("censuses every block global.css declares, so an unlisted utility gets reinvented instead of reused", () => {
-		const declared = [
-			...new Set(
-				[...read("src/ui/styles/global/global.css").matchAll(GLOBAL_UTILITY_DECLARATION)].map(([, name]) => name),
-			),
-		].sort();
-		const census = guide.match(GLOBAL_UTILITY_CENSUS)?.[1] ?? "";
-		const listed = [...new Set([...census.matchAll(CLASS_CITATION)].map(([, name]) => name))].sort();
-
-		expect(declared.length).toBeGreaterThan(0);
-		expect(listed).toEqual(declared);
-	});
 
 	it("declares no global.css utility that nothing applies", () => {
 		const declared = [
@@ -2402,7 +2089,6 @@ describe("styles guide: derived constants and source order", () => {
 		);
 
 		expect(declared.length).toBeGreaterThan(0);
-		expect(guide).toContain("So does declaring one nothing uses");
 		expect(declared.filter((name) => !applied.has(name))).toEqual([]);
 	});
 
@@ -2416,22 +2102,6 @@ describe("styles guide: derived constants and source order", () => {
 		expect(guide).toContain("`.editorial-section-title` is the canonical one");
 		expect(onIt.length).toBeGreaterThan(0);
 		expect(censused.sort()).toEqual([...new Set(onIt)].sort());
-	});
-
-	it("names every component that leaves the ladder for a container-scaled clamp", () => {
-		const scaled = walk("src/ui/modules")
-			.filter((file) => file.endsWith(".css"))
-			.filter((file) =>
-				[...read(file).matchAll(MODULE_FONT_SIZE)].some(
-					([, value]) => !value.includes("var(--font-size") && value.includes("cqi"),
-				),
-			)
-			.map((file) => file.split("/").at(-2) ?? "");
-		const censused = namesIn({ text: guide, pattern: CONTAINER_SCALED_CENSUS });
-
-		expect(scaled.length).toBeGreaterThan(0);
-		expect(censused.sort()).toEqual([...new Set(scaled)].sort());
-		expect(read("src/ui/styles/global/global.css")).toMatch(EDITORIAL_SECTION_TITLE_CONTAINER_CLAMP);
 	});
 
 	it("pins which module font sizes escape the ladder, so the drift can only shrink", () => {
@@ -2461,22 +2131,9 @@ describe("styles guide: derived constants and source order", () => {
 				.flatMap((file) => [...read(file).matchAll(GRID_MEASURE_USE)].map(([, name]) => name)),
 		);
 
-		expect(guide).toContain("rejects any `--grid-*` nothing consumes");
 		expect(inRoot.length).toBeGreaterThan(0);
 		expect(asProperty).toEqual(inRoot);
 		expect(inRoot.filter((name) => !consumed.has(name))).toEqual([]);
-	});
-
-	it("names every light-dark() token as semantic, and claims none that variables.css does not define", () => {
-		const declared = [
-			...new Set(
-				[...read("src/ui/styles/global/variables.css").matchAll(SEMANTIC_TOKEN_DECLARATION)].map(([, name]) => name),
-			),
-		].sort();
-		const censused = namesIn({ text: guide, pattern: SEMANTIC_TOKEN_CENSUS }).sort();
-
-		expect(declared.length).toBeGreaterThan(0);
-		expect(censused).toEqual(declared);
 	});
 
 	it("keeps the --grid-* tokens as widths: a query condition cannot read a custom property", () => {
@@ -2595,8 +2252,6 @@ describe("styles guide: derived constants and source order", () => {
 	});
 
 	it("declares every keyframes block in global/animations.css, whichever stylesheet reads it, and none that no stylesheet reads", () => {
-		expect(guide).toContain("every `@keyframes` lives in `global/animations.css`");
-
 		const sheets = new Map(
 			walk("src")
 				.filter((file) => file.endsWith(".css"))
@@ -2634,8 +2289,6 @@ describe("styles guide: derived constants and source order", () => {
 	});
 
 	it("keeps the rules of a component in its stylesheet: the global cascade selects no class a component owns, and reveal.css names only the reveal blocks", () => {
-		expect(guide).toContain("A global stylesheet selects no class a component owns");
-
 		const owned = new Set(COMPONENT_FOLDERS.flatMap((folder) => [kebab(basename(folder)), ...parentBlocksOf(folder)]));
 		const stylesheets = walk("src/ui/styles").filter((file) => file.endsWith(".css") && file !== VENDOR_STYLESHEET);
 		const claimed = stylesheets.flatMap((file) => classesOwnedBy(owned)(read(file)).map((name) => `${file}: .${name}`));
@@ -2674,8 +2327,6 @@ describe("styles guide: derived constants and source order", () => {
 	});
 
 	it("draws an svg from a stylesheet as a mask over currentColor, never as a background, since the file's own fill ignores the theme", () => {
-		expect(guide).toContain("An svg a stylesheet draws is a mask painted with `currentColor`");
-
 		const stylesheets = walk("src").filter((file) => file.endsWith(".css"));
 		const drawing = stylesheets.filter((file) => SVG_URL.test(read(file)));
 		const faults = stylesheets.flatMap((file) => svgPaintFaults(read(file)).map((fault) => `${file}: ${fault}`));
@@ -2693,8 +2344,6 @@ describe("styles guide: derived constants and source order", () => {
 	});
 
 	it("puts no atomic utility on an element whose own block settles every property it sets, or makes it inert, since a component stylesheet is unlayered and beats it", () => {
-		expect(guide).toContain("A utility an element's own block already settles is dead there");
-
 		const stylesheets = [
 			...walk("src/ui/styles/global").filter((file) => file.endsWith(".css")),
 			...walk("src")
@@ -2746,8 +2395,6 @@ describe("styles guide: derived constants and source order", () => {
 	});
 
 	it("writes a colour literal in variables.css alone, so every other stylesheet, the vendor's included, reads a token", () => {
-		expect(guide).toContain("Colour literals live in `variables.css`");
-
 		const stylesheets = walk("src").filter((file) => file.endsWith(".css") && file !== TOKEN_FILE);
 		const literals = stylesheets.flatMap((file) =>
 			[...read(file).matchAll(COLOUR_LITERAL)].map(([literal]) => `${file}: ${literal}`),
@@ -2813,15 +2460,6 @@ describe("styles guide: derived constants and source order", () => {
 	});
 
 	it("writes the box an arrow waits in once, as .arrow-box in global.css, so a trigger only reveals it and no two arrows hide at different offsets or speeds", () => {
-		expect(guide).toContain("The box an arrow waits in until a hover reveals it is written once too");
-
-		const box = declarationsIn(read(STRETCH_ARROW_MORPH_FILE)).filter(
-			({ preludes }) => preludes.at(-1) === `.${ARROW_BOX}`,
-		);
-		const declared = (property: string) =>
-			box
-				.map(({ declaration }) => declaration.replace(WHITESPACE_RUN, " "))
-				.find((declaration) => declaration.startsWith(`${property}: `));
 		const templates = production(walk("src").filter((file) => file.endsWith(".astro")));
 		const holding = templates.flatMap((file) => [...read(file).matchAll(INLINED_STRETCH_ARROW)].map(([tag]) => tag));
 		const holders = new Set(holding.flatMap((tag) => classLiteralsIn(tag)));
@@ -2856,8 +2494,6 @@ describe("styles guide: derived constants and source order", () => {
 				),
 			].flatMap(([tag]) => classLiteralsIn(tag)),
 		).toEqual(["y__arrow", ARROW_BOX]);
-		expect(guide).toContain(`\`${declared("translate")}\``);
-		expect(guide).toContain(`\`${declared("transition")}\``);
 		expect(revealedClassesIn(".x:hover { & .x__arrow { opacity: 1; } } .y { opacity: 0.5; }")).toEqual(["x__arrow"]);
 		expect(holding.length).toBeGreaterThan(1);
 		expect(holders).toContain(ARROW_BOX);
@@ -2868,8 +2504,6 @@ describe("styles guide: derived constants and source order", () => {
 	});
 
 	it("writes the slider's responsive ramp once, as the default in slider.css, so a placement states only the steps that differ from it", () => {
-		expect(guide).toContain("A placement states only the steps that differ from the slider's default ramp");
-
 		const steps = (stylesheet: string) =>
 			declarationsIn(stylesheet)
 				.filter(({ declaration }) => SLIDER_RAMP_PROPERTY.test(declaration))
@@ -2907,7 +2541,6 @@ describe("styles guide: derived constants and source order", () => {
 		);
 
 		expect(containers.length).toBeGreaterThan(0);
-		expect(guide).toContain("`inline-size scroll-state`");
 		expect(containers.filter(({ route, name }) => name !== `${route}-page`)).toEqual([]);
 		expect(containers.filter(({ axes }) => axes !== "inline-size scroll-state")).toEqual([]);
 
@@ -2934,16 +2567,6 @@ describe("styles guide: derived constants and source order", () => {
 		expect(read("src/ui/styles/base/base.css")).not.toContain("page--tag ");
 	});
 
-	it("censuses every component that inverts against the page, and claims no others", () => {
-		const inverting = production(walk("src/ui/modules"))
-			.filter((file) => SOURCE_FILE.test(file) && classesApplied(read(file)).includes("inverted-color-scheme"))
-			.map((file) => file.split("/").at(-2) ?? "");
-		const censused = namesIn({ text: guide, pattern: INVERTED_SECTION_CENSUS });
-
-		expect(inverting.length).toBeGreaterThan(0);
-		expect(censused.sort()).toEqual([...new Set(inverting)].sort());
-	});
-
 	it("lets the header observe the mix rather than naming the blocks that carry it", () => {
 		const interactions = read("src/ui/modules/core/components/header/utils/interactions.ts");
 		const blocks = production(walk("src/ui/modules"))
@@ -2963,44 +2586,18 @@ describe("styles guide: derived constants and source order", () => {
 			.filter((file) => file.endsWith(".css"))
 			.filter((file) => LAYER_ORDER_DECLARATION.test(read(file)));
 
-		expect(guide).toContain("no file re-declares the order");
 		expect(declaring).toEqual(["src/ui/styles/index.css"]);
 	});
 });
 
 describe("modules guide: mixes, islands and data access", () => {
 	const guide = read("src/ui/modules/AGENTS.md");
-	const stylesGuide = read("src/ui/styles/AGENTS.md");
-
-	const declaredModifiers = [
-		...new Set(
-			[...read("src/ui/styles/global/modifiers.css").matchAll(MODIFIER_BLOCK_DECLARATION)].map(([, name]) => name),
-		),
-	].sort();
-
-	const tabulatedModifiers = [...stylesGuide.matchAll(MIXED_UTILITY_TABLE_ROW)].map(([, name]) => name);
-	const listedModifiers = [...guide.matchAll(MIXED_UTILITY_BULLET)].map(([, name]) => name);
-
-	it("only claims utilities that modifiers.css actually declares as blocks", () => {
-		const claimed = [...tabulatedModifiers, ...listedModifiers];
-
-		expect(claimed.length).toBeGreaterThan(0);
-		expect(claimed.filter((name) => !declaredModifiers.includes(name))).toEqual([]);
-	});
-
-	it("names every block modifiers.css declares in both guides, so none is left undocumented", () => {
-		expect(declaredModifiers.length).toBeGreaterThan(0);
-		expect([...tabulatedModifiers].sort()).toEqual(declaredModifiers);
-		expect([...listedModifiers].sort()).toEqual(declaredModifiers);
-	});
 
 	const stylesheets = walk("src/ui")
 		.filter((file) => file.endsWith(".css"))
 		.filter((file) => !STYLESHEETS_STYLING_A_VENDOR_DOM.has(file));
 
 	it("writes modifiers the way BEM does: fused onto a block, never standalone or `is-`/`has-` prefixed", () => {
-		expect(stylesGuide).toContain("never `is-`/`has-` state classes");
-
 		const violations = stylesheets.flatMap((file) => {
 			const source = read(file);
 
@@ -3014,8 +2611,6 @@ describe("modules guide: mixes, islands and data access", () => {
 	});
 
 	it("fuses every modifier onto a block that exists, so none is a bare descendant standing in for one", () => {
-		expect(stylesGuide).toContain("rejects a modifier whose block appears nowhere");
-
 		const classesIn = (source: string) => [...source.matchAll(ANY_CLASS_TOKEN)].map(([, name]) => name);
 		const declared = new Set(stylesheets.flatMap((file) => classesIn(read(file))));
 
@@ -3034,8 +2629,6 @@ describe("modules guide: mixes, islands and data access", () => {
 	});
 
 	it("names every block after the component that owns it, and scopes every rule of a component stylesheet under a class", () => {
-		expect(guide).toContain("sits under one block named after it");
-
 		const shared = sharedBlocks();
 		const strays = COMPONENT_FOLDERS.flatMap((folder) => foreignClasses({ folder, shared }));
 		const unscoped = COMPONENT_FOLDERS.flatMap((folder) =>
@@ -3082,8 +2675,6 @@ describe("modules guide: mixes, islands and data access", () => {
 	});
 
 	it("declares a static id only where something reads it, since an unread id is a name that can repeat for nothing", () => {
-		expect(guide).toContain("An `id` is declared where something reads it");
-
 		const sources = production(walk("src").filter((file) => /\.(astro|tsx|ts|css)$/.test(file))).map((file) =>
 			read(file),
 		);
@@ -3176,8 +2767,6 @@ describe("modules guide: mixes, islands and data access", () => {
 	});
 
 	it("reads content through astro:content only, never the CMS or infrastructure", () => {
-		expect(guide).toContain("never by calling the CMS or `@infrastructure` directly");
-
 		const components = production(walk("src/ui")).filter((file) => SOURCE_FILE.test(file));
 
 		expect(components.length).toBeGreaterThan(0);
@@ -3185,9 +2774,6 @@ describe("modules guide: mixes, islands and data access", () => {
 	});
 
 	it("dereferences through one module, on promises rather than Effect", () => {
-		expect(guide).toContain("is the one module that calls `getLiveCollection` and `getLiveEntry`");
-		expect(guide).toContain("nothing under `src/ui` imports `effect` at all");
-
 		const resolver = read(DEREFERENCING_MODULE);
 
 		expect(resolver).toContain("export function resolveArticle(");
@@ -3201,8 +2787,6 @@ describe("modules guide: mixes, islands and data access", () => {
 	});
 
 	it("spells a class or an id a script or a spec reaches for once, in the const.ts of its component, which the template, the script and the spec import", async () => {
-		expect(guide).toContain("spelled once, in the component's `const.ts`");
-
 		const hooks = await declaredHooks();
 		const classes = new Set(hooks.filter(({ name }) => name.endsWith("_CLASS")).map(({ value }) => value));
 		const mixes = new Set(
@@ -3282,7 +2866,6 @@ describe("modules guide: mixes, islands and data access", () => {
 
 	it("bootstraps the theme from the module that owns the preference, and paints without persisting", () => {
 		expect(guide).toContain("Only a click on the toggle persists");
-		expect(guide).toContain("`Head.astro` renders `THEME_BOOTSTRAP_SCRIPT` with `set:html`");
 
 		const key = read("src/ui/modules/core/components/themeToggle/const.ts").match(THEME_KEY_DECLARATION)?.[1];
 		const head = read("src/ui/modules/core/components/head/Head.astro");
@@ -3330,19 +2913,7 @@ describe("modules guide: mixes, islands and data access", () => {
 		);
 	});
 
-	it("cites a container query that matches a container base.css declares and a stylesheet uses", () => {
-		const cited = guide.match(CITED_CONTAINER_QUERY);
-
-		expect(cited).not.toBeNull();
-		expect(read("src/ui/styles/base/base.css")).toContain(`container: ${cited?.[1]} /`);
-		expect(
-			walk("src/ui/modules").filter((file) => file.endsWith(".css") && read(file).includes(cited?.[0] ?? "")),
-		).not.toEqual([]);
-	});
-
 	it("names each component folder camelCase, the component PascalCase and the stylesheet kebab-case of both", () => {
-		expect(guide).toContain("no folder deviates");
-
 		const folders = new Map<string, string[]>();
 
 		for (const file of walk("src/ui/modules")) {
@@ -3372,13 +2943,9 @@ describe("modules guide: mixes, islands and data access", () => {
 		expect(folders.size).toBeGreaterThan(0);
 		expect(misnamed).toEqual([]);
 		expect(exists(STYLESHEET_OUTSIDE_A_COMPONENT_FOLDER)).toBe(true);
-		expect(guide).toContain("the only shared stylesheet in the tree");
 	});
 
 	it("leaves component CSS unscoped and unlayered, which is what makes class names the only isolation", () => {
-		expect(guide).toContain("the class names are the only isolation there is");
-		expect(guide).toContain("Component stylesheets are unlayered");
-
 		const components = production(walk("src/ui/modules")).filter((file) => file.endsWith(".astro"));
 		const stylesheets = walk("src/ui/modules").filter((file) => file.endsWith(".css"));
 
@@ -3405,27 +2972,6 @@ describe("modules guide: mixes, islands and data access", () => {
 		expect(hydrated.filter(({ directive }) => !HYDRATION_DIRECTIVES_ALLOWED.has(directive))).toEqual([]);
 		expect(hydrated.map(({ name }) => name).sort()).toEqual(["ContactFormProvider", "WorldGlobe"]);
 		expect(hydrated.map(({ name }) => name).sort()).toEqual(censused);
-	});
-
-	it("names every React island under modules", () => {
-		const islands = production(walk("src/ui/modules")).filter((file) => file.endsWith(".tsx"));
-		const documented = section({ markdown: guide, heading: "Islands" });
-
-		expect(islands.length).toBeGreaterThan(0);
-
-		const unnamed = islands.filter((file) => {
-			const segments = file.replace("src/ui/modules/", "").split("/");
-			const folder = segments.at(-2) ?? "";
-			const parent = segments.at(-3) ?? "";
-
-			return (
-				!documented.includes(`${segments[0]}/${folder}\``) &&
-				!documented.includes(`\`${folder}\``) &&
-				!documented.includes(`${parent}/*`)
-			);
-		});
-
-		expect(unnamed).toEqual([]);
 	});
 });
 
@@ -3525,12 +3071,7 @@ function topLevelArity(parameters: string): number {
 
 describe("conventions", () => {
 	it("configures Biome the way the conventions claim", () => {
-		const conventions = section({ markdown: AGENTS_MD, heading: "Conventions" });
-
-		expect(BIOME_JSON.formatter.lineWidth).toBe(Number(conventions.match(DOCUMENTED_LINE_WIDTH)?.[1]));
 		expect(BIOME_JSON.linter.rules.suspicious.noConsole).toBe("error");
-		expect(BIOME_JSON.assist.actions.source.organizeImports).toBe("on");
-		expect(BIOME_JSON.files.includes).toContain("!**/public/**/*");
 	});
 
 	it("types exactly the variables something reads through import.meta.env, and no others", () => {
@@ -5566,7 +5107,6 @@ describe("the CMS", () => {
 	const QUERIED_COLLECTION = /collection: "(\w+)"/g;
 	const ORDERED_QUERY = /collection: "(\w+)"[^}]*?orderBy: "(\w+)"/g;
 	const { collections, taxonomies, relations } = readJson("seed/seed.json") as Seed;
-	const applicationGuide = read("src/application/AGENTS.md");
 	const loaders = production(walk("src/application/entities").filter((file) => TYPESCRIPT_FILE.test(file)));
 	const declaredCollections = collections.map(({ slug }) => slug);
 	const cronsOf = (table: string): string[] =>
@@ -5584,14 +5124,13 @@ describe("the CMS", () => {
 		expect(AGENTS_MD).toContain("EmDash's cron is named twice");
 	});
 
-	it("asks the CMS only for collections its seed declares, and documents every one of them", () => {
+	it("asks the CMS only for collections its seed declares", () => {
 		const asked = [
 			...new Set(loaders.flatMap((file) => [...read(file).matchAll(QUERIED_COLLECTION)].map(([, name]) => name))),
 		];
 
 		expect(asked.length).toBeGreaterThan(0);
 		expect(asked.filter((name) => !declaredCollections.includes(name))).toEqual([]);
-		expect(declaredCollections.filter((name) => !applicationGuide.includes(`| \`${name}\` |`))).toEqual([]);
 	});
 
 	it("files Tags under the taxonomy the mappers read, on the collection they read it from", () => {
