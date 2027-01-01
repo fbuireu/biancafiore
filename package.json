@@ -99,7 +99,7 @@
 	"devDependencies": {
 		"@astrojs/check": "0.9.12",
 		"@astrojs/ts-plugin": "1.10.12",
-		"@biomejs/biome": "2.6.10",
+		"@biomejs/biome": "2.6.12",
 		"@commitlint/cli": "21.3.0",
 		"@commitlint/config-conventional": "21.3.0",
 		"@commitlint/format": "21.3.0",
